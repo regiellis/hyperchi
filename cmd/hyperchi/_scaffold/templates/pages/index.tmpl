@@ -1,0 +1,117 @@
+{{define "index"}}
+<div class="wrap landing">
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1 class="hero-title">HyperChi</h1>
+        <p class="hero-lede">
+            A Go web framework with HTMX 4 and a tiny declarative directive engine.
+        </p>
+        <p class="hero-body">
+            Server-render with Go. Swap fragments with HTMX. Reach for
+            <code class="code-chip">hc-*</code> directives only when
+            you need local reactivity. No build-time compiler, no virtual DOM, one binary at the end.
+        </p>
+
+        <div class="actions">
+            <a href="/docs/directives" class="btn btn-primary" hx-boost="true">
+                Read the docs <span aria-hidden="true">→</span>
+            </a>
+            <a href="https://github.com/regiellis/hyperchi" target="_blank" rel="noopener" class="btn btn-secondary">
+                GitHub
+            </a>
+        </div>
+    </section>
+
+    <!-- Topic cards -->
+    <section class="section">
+        <h2 class="section-title">What's inside</h2>
+        <p class="section-intro">Four short reads. Each demonstrates the pattern it documents.</p>
+
+        <div class="card-grid">
+            <a href="/docs/directives" class="topic-card" hx-boost="true">
+                <div class="topic-kicker">Reactive HTML</div>
+                <div class="topic-title">Directives</div>
+                <p class="topic-text">
+                    <code>hc-data</code>, <code>hc-on</code>, <code>hc-text</code>,
+                    <code>hc-show</code>, <code>hc-persist</code> &amp; friends.
+                </p>
+            </a>
+            <a href="/docs/htmx" class="topic-card" hx-boost="true">
+                <div class="topic-kicker">Server interactions</div>
+                <div class="topic-title">HTMX</div>
+                <p class="topic-text">
+                    Fragment swaps, request triggers, boosted links: the htmx 4 attribute set.
+                </p>
+            </a>
+            <a href="/docs/view-transitions" class="topic-card" hx-boost="true">
+                <div class="topic-kicker">Animations</div>
+                <div class="topic-title">View Transitions</div>
+                <p class="topic-text">
+                    Astro-style cross-page morph with <code>data-vt-name</code>.
+                </p>
+            </a>
+            <a href="/docs/deploy" class="topic-card" hx-boost="true">
+                <div class="topic-kicker">Production</div>
+                <div class="topic-title">Deploy</div>
+                <p class="topic-text">
+                    <code>task build</code> ships a static binary plus a <code>dist/</code> dir.
+                </p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Live demo -->
+    <section class="section" hc-data="welcome()">
+        <h2 class="section-title">Try it</h2>
+        <p class="section-intro">Two interactive snippets: one client-side, one round-trip.</p>
+
+        <div class="demo">
+            <div class="demo-label">Directive: local reactive state</div>
+            <div class="demo-row">
+                <button class="btn btn-primary" hc-on:click="n++">
+                    Increment
+                </button>
+                <span class="demo-note">
+                    Count: <strong hc-text="n">0</strong>
+                </span>
+            </div>
+            <pre class="code-block" data-lang="html"><code>&lt;div hc-data=&quot;welcome()&quot;&gt;
+  &lt;button hc-on:click=&quot;n++&quot;&gt;Increment&lt;/button&gt;
+  &lt;span&gt;Count: &lt;strong hc-text=&quot;n&quot;&gt;0&lt;/strong&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+            <pre class="code-block" data-lang="js"><code>// src/main.js: a file, since production blocks inline scripts
+HyperChi.registerComponent('welcome', () =&gt; ({ n: 0 }))</code></pre>
+        </div>
+
+        <div class="demo">
+            <div class="demo-label">HTMX: server-rendered fragment swap</div>
+            <div class="demo-row">
+                <button class="btn btn-accent"
+                        hx-get="/api/time"
+                        hx-target="#welcome-time"
+                        hx-swap="innerHTML">
+                    What time is it?
+                </button>
+                <span id="welcome-time" class="demo-note">
+                    Click for the server time.
+                </span>
+            </div>
+            <pre class="code-block" data-lang="html"><code>&lt;button hx-get=&quot;/api/time&quot;
+        hx-target=&quot;#out&quot;
+        hx-swap=&quot;innerHTML&quot;&gt;
+  What time is it?
+&lt;/button&gt;
+&lt;span id=&quot;out&quot;&gt;Click for the server time.&lt;/span&gt;</code></pre>
+        </div>
+    </section>
+
+    <hr class="divider">
+
+    <p class="footnote">
+        Edit <code>templates/pages/index.tmpl</code> to make this your own, and
+        <code>static/css/app.css</code> to restyle it.
+    </p>
+
+</div>
+{{end}}
