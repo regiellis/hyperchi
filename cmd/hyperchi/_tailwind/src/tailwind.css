@@ -1,0 +1,12 @@
+/* Tailwind v4, with the project's own stylesheet imported as its components
+   layer: utilities override it, and it overrides Tailwind's reset. Keep
+   writing tokens and component rules in static/css/app.css. */
+@import 'tailwindcss';
+@import '../static/css/app.css' layer(components);
+
+/* Where Tailwind looks for class names */
+@source "../templates/**/*.tmpl";
+@source "./**/*.{js,ts}";
+
+/* dark: follows the class the theme toggle sets on <html> */
+@variant dark (&:where(.dark, .dark *));

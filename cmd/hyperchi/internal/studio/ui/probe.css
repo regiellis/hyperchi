@@ -1,0 +1,4 @@
+/* The headless probe page: nothing but the framed app page. */
+html, body { margin: 0; padding: 0; overflow: hidden; background: #fff; }
+iframe { position: absolute; border: 0; display: block; }
+pre { display: none; }

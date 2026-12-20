@@ -1,0 +1,229 @@
+{
+  "provider": "User-supplied ComfyUI MCP cloud backend",
+  "redactions": "A manufacturer name is redacted from three prompts ([manufacturer]) and from the prefix of three saved file names ([redacted]). Nothing else is changed.",
+  "workflow": {
+    "checkpoint": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors",
+    "width": 1344,
+    "height": 768,
+    "steps": 28,
+    "cfg": 6,
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras"
+  },
+  "assets": {
+    "hero": {
+      "prompt": "Professional motorsport automotive editorial photograph, one modern Formula One open wheel race car, white and deep navy bodywork with blue accents, [manufacturer]-inspired restrained livery, no readable logos or text. Wide side three-quarter front view in a spacious dark navy Formula One garage, car occupies right two thirds, empty dark wall on left for website headline. Polished concrete floor, soft overhead light strips, detailed exposed black slick tyres, low wide front wing, realistic carbon fiber, clean precise engineering atmosphere, cinematic professional automotive campaign photograph.",
+      "result": {
+        "model": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors",
+        "prompt_id": "6be20f65-b488-49b7-b2df-fda586ff6126",
+        "seed": 1466329411824564
+      },
+      "collected": {
+        "completed": true,
+        "prompt_id": "6be20f65-b488-49b7-b2df-fda586ff6126",
+        "running": false,
+        "saved": [
+          "images/[redacted]-hero_20261029_155337.png"
+        ]
+      },
+      "file": "veyra-hero.webp",
+      "note": "Original photograph restored; retained from the approved visual design."
+    },
+    "engineering": {
+      "prompt": "Documentary motorsport editorial photograph inside an immaculate bright white race engineering workshop. Two engineers wearing white and navy team shirts review a carbon fiber suspension assembly on a white workbench, three-quarter candid view, precision tools, controlled daylight, [manufacturer] corporate automotive photography, realistic adult professionals, no readable logos, no text, no collage.",
+      "result": {
+        "model": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors",
+        "prompt_id": "d7b18c8a-4385-4828-a870-0b5f140eb69b",
+        "seed": 8066640591356680
+      },
+      "collected": {
+        "completed": true,
+        "prompt_id": "d7b18c8a-4385-4828-a870-0b5f140eb69b",
+        "running": false,
+        "saved": [
+          "images/[redacted]-engineers_20261029_155338.png"
+        ]
+      },
+      "file": "veyra-engineering.webp",
+      "note": "Original photograph restored; retained from the approved visual design."
+    },
+    "race-team": {
+      "prompt": "Professional editorial photograph of a Formula One pit crew practicing a wheel change in a clean pit lane, navy and white team overalls, white open wheel single seater with restrained blue livery, front slick tyre prominent, practical concentrated action, daylight, realistic documentary motorsport photography, no readable logos, no text.",
+      "result": {
+        "model": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors",
+        "prompt_id": "c4fa664a-fa00-496c-b64a-78b7e7f049f0",
+        "seed": 3080902284647465
+      },
+      "collected": {
+        "completed": true,
+        "prompt_id": "c4fa664a-fa00-496c-b64a-78b7e7f049f0",
+        "running": false,
+        "saved": [
+          "images/[redacted]-crew_20261029_155339.png"
+        ]
+      },
+      "file": "veyra-race-team.webp",
+      "note": "Original photograph restored; retained from the approved visual design."
+    },
+    "manufacturing": {
+      "prompt": "Professional editorial automotive engineering photograph, close-up of precision CNC machine cutting a silver metal suspension bracket in an immaculate white modern motorsport manufacturing facility. Machined metal, precise geometric tooling, navy blue machine panels, clean directional light, shallow depth of field, realistic industrial craftsmanship, [manufacturer] corporate photographic style, no people, no letters, no text, no logos.",
+      "result": {
+        "model": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors",
+        "prompt_id": "275dd72e-90e7-4c44-9a72-789979be76c7",
+        "seed": 3403148421875298
+      },
+      "file": "veyra-manufacturing.webp",
+      "note": "Original photograph restored; retained from the approved visual design."
+    },
+    "operations": {
+      "prompt": "Professional editorial documentary photograph, two motorsport operations coordinators in white and navy team uniforms at a workstation in a bright modern race garage, side view, reviewing a tablet and a neat equipment checklist, white walls, organized racing equipment and cases in background, blue accents, realistic workplace photography, no readable text, no logos.",
+      "result": {
+        "model": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors",
+        "prompt_id": "7b32bfbe-30a1-44a9-b249-99c179221a55",
+        "seed": 1382627359962978
+      },
+      "file": "veyra-operations.webp",
+      "note": "Original photograph restored; retained from the approved visual design."
+    },
+    "culture": {
+      "prompt": "Wide editorial photograph of a diverse group of four adult engineers talking around a white worktable in an airy motorsport engineering studio, relaxed collaborative moment, plain navy and white shirts, notebooks and a small carbon component, warm daylight, candid smiles, no car. Photorealistic premium recruitment photography for fictional Veyra Racing. White, navy and corporate blue palette. No branding, no logos, no sponsor marks, no readable text, no watermark. One coherent scene, no collage.",
+      "result": {
+        "model": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors",
+        "prompt_id": "1eb83532-1453-431c-bd03-4db9b66462a2",
+        "seed": 3311157376652248
+      },
+      "file": "veyra-culture.webp"
+    },
+    "early-careers": {
+      "prompt": "Wide documentary photo of a young adult woman apprentice wearing plain blue workwear and an older female mentor in a bright white precision workshop, learning to measure a small aluminum bracket using calipers. Side view, hands and concentration, natural daylight. Photorealistic premium recruitment photography for fictional Veyra Racing. White, navy and corporate blue palette. No branding, no logos, no sponsor marks, no readable text, no watermark. One coherent scene, no collage.",
+      "result": {
+        "model": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors",
+        "prompt_id": "4fed1875-b245-4c85-8459-08bdb48c16c7",
+        "seed": 7750365112894582
+      },
+      "file": "veyra-early-careers.webp"
+    },
+    "story-aero": {
+      "prompt": "Wide cinematic technical photograph of a scale white and blue open-wheel racing car model in a clean aerodynamic wind tunnel, front three quarter view with delicate white airflow ribbons, dark navy backdrop, dramatic precise lighting, no people. Photorealistic premium recruitment photography for fictional Veyra Racing. White, navy and corporate blue palette. No branding, no logos, no sponsor marks, no readable text, no watermark. One coherent scene, no collage.",
+      "result": {
+        "model": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors",
+        "prompt_id": "97d7080f-ae92-48fb-937f-7e0e4e07bac9",
+        "seed": 3225992137500111
+      },
+      "file": "veyra-story-aero.webp"
+    },
+    "story-pit": {
+      "prompt": "Wide low-angle motorsport photograph of a single wheel gun and stacked black racing slick tires on an immaculate pit garage floor. White and navy equipment cabinets, empty garage, morning sunlight and long shadows, editorial still life. Photorealistic premium recruitment photography for fictional Veyra Racing. White, navy and corporate blue palette. No branding, no logos, no sponsor marks, no readable text, no watermark. One coherent scene, no collage.",
+      "result": {
+        "model": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors",
+        "prompt_id": "6074b68b-2309-47e4-81e3-a8cba6ad7114",
+        "seed": 2416242470405961
+      },
+      "file": "veyra-story-pit.webp"
+    },
+    "story-workshop": {
+      "prompt": "Wide editorial macro photograph of a technician wearing dark gloves inspecting the edge of a woven carbon fiber racing wing under a white inspection light. Carbon weave clearly visible, cropped hands, no face, restrained white and deep blue workshop background. Photorealistic premium recruitment photography for fictional Veyra Racing. White, navy and corporate blue palette. No branding, no logos, no sponsor marks, no readable text, no watermark. One coherent scene, no collage.",
+      "result": {
+        "model": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors",
+        "prompt_id": "c1badaf3-b7f5-48c0-996a-748d52353e22",
+        "seed": 3202177833661405
+      },
+      "file": "veyra-story-workshop.webp"
+    },
+    "story-graduate": {
+      "prompt": "Wide candid editorial photograph of a young adult graduate engineer with curly hair at a simulation workstation, viewed from behind and to the side, two monitors showing abstract blue performance graphs, plain white shirt, bright technical office. Photorealistic premium recruitment photography for fictional Veyra Racing. White, navy and corporate blue palette. No branding, no logos, no sponsor marks, no readable text, no watermark. One coherent scene, no collage.",
+      "result": {
+        "model": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors",
+        "prompt_id": "3df8beb5-c921-4925-8c87-4817f8a604b9",
+        "seed": 8418375859765768
+      },
+      "file": "veyra-story-graduate.webp"
+    },
+    "story-logistics": {
+      "prompt": "Wide architectural photograph inside a perfectly organized motorsport logistics warehouse, rows of closed navy flight cases on a pale concrete floor, one worker in plain blue clothing checking a case label from behind, daylight through tall windows, no racing cars. Photorealistic premium recruitment photography for fictional Veyra Racing. White, navy and corporate blue palette. No branding, no logos, no sponsor marks, no readable text, no watermark. One coherent scene, no collage.",
+      "result": {
+        "model": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors",
+        "prompt_id": "b386f121-3490-495a-8ff2-ed79398928d9",
+        "seed": 4923506983711177
+      },
+      "file": "veyra-story-logistics.webp"
+    },
+    "story-feedback": {
+      "prompt": "Wide candid photograph of three racing engineers in plain navy shirts at an evening debrief around a small table, notebooks and laptop with abstract line graphs, contemporary glass meeting room, focus on conversation and listening, soft blue evening light. Photorealistic premium recruitment photography for fictional Veyra Racing. White, navy and corporate blue palette. No branding, no logos, no sponsor marks, no readable text, no watermark. One coherent scene, no collage.",
+      "result": {
+        "model": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors",
+        "prompt_id": "deccdb76-a83d-4940-bead-2b6e6009a108",
+        "seed": 1810819604699615
+      },
+      "file": "veyra-story-feedback.webp"
+    },
+    "team": {
+      "prompt": "Wide documentary photograph of a fictional racing team standing informally together inside a bright white garage beside a plain white and blue single-seater, adult women and men in unbranded navy uniforms, friendly confident working team, natural daylight. Photorealistic premium recruitment photography for fictional Veyra Racing. White, navy and corporate blue palette. No branding, no logos, no sponsor marks, no readable text, no watermark. One coherent scene, no collage.",
+      "result": {
+        "model": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors",
+        "prompt_id": "7bf7f3b3-7829-4993-85c5-3c1359a0e808",
+        "seed": 6882711018166273
+      },
+      "file": "veyra-team.webp"
+    },
+    "locations": {
+      "prompt": "Wide architectural photograph of a contemporary European race engineering campus, white metal facade and glass, landscaped courtyard with a few people walking, clean precise industrial design, soft morning light, deep blue entrance panels, no building signs. Photorealistic premium recruitment photography for fictional Veyra Racing. White, navy and corporate blue palette. No branding, no logos, no sponsor marks, no readable text, no watermark. One coherent scene, no collage.",
+      "result": {
+        "model": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors",
+        "prompt_id": "be6beab3-ed6d-47e4-81f3-7736719f7bc5",
+        "seed": 7527257430865412
+      },
+      "file": "veyra-locations.webp"
+    },
+    "recruitment": {
+      "prompt": "Wide natural workplace photograph of a recruitment conversation between two adult professionals across a white desk in a glass meeting room overlooking a technical workshop, welcoming atmosphere, plain navy and white clothing, daylight. Photorealistic premium recruitment photography for fictional Veyra Racing. White, navy and corporate blue palette. No branding, no logos, no sponsor marks, no readable text, no watermark. One coherent scene, no collage.",
+      "result": {
+        "model": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors",
+        "prompt_id": "86fdcb5f-1c93-42c5-b900-7366f4c16380",
+        "seed": 2048694228731900
+      },
+      "file": "veyra-recruitment.webp"
+    },
+    "job-dynamics": {
+      "prompt": "Wide photograph of an open-wheel racing simulator cockpit in a clean darkened engineering lab, a seated test operator and curved display with an abstract racing circuit, white shell and blue accents, realistic technical equipment, restrained cinematic light. Photorealistic premium recruitment photography for fictional Veyra Racing. White, navy and corporate blue palette. No branding, no logos, no sponsor marks, no readable text, no watermark. One coherent scene, no collage.",
+      "result": {
+        "model": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors",
+        "prompt_id": "1fd97729-2800-4fb8-99a2-6d8636d4bc5c",
+        "seed": 6422617291217902
+      },
+      "file": "veyra-job-dynamics.webp"
+    },
+    "job-software": {
+      "prompt": "Wide close documentary photograph of a software engineer at a tidy motorsport office desk, laptop and screen with abstract code patterns and blue telemetry graphs, side view, plain navy shirt, daylight, no legible text. Photorealistic premium recruitment photography for fictional Veyra Racing. White, navy and corporate blue palette. No branding, no logos, no sponsor marks, no readable text, no watermark. One coherent scene, no collage.",
+      "result": {
+        "model": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors",
+        "prompt_id": "f97d9f4d-371b-471d-adf6-032ed6127f8d",
+        "seed": 4882838106440034
+      },
+      "file": "veyra-job-software.webp"
+    },
+    "job-electronics": {
+      "prompt": "Wide macro photograph of gloved hands assembling a precise motorsport wiring harness on a clean white electronics bench, tiny connectors, multimeter and neatly routed colored wires, navy equipment, technical editorial photography. Photorealistic premium recruitment photography for fictional Veyra Racing. White, navy and corporate blue palette. No branding, no logos, no sponsor marks, no readable text, no watermark. One coherent scene, no collage.",
+      "result": {
+        "model": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors",
+        "prompt_id": "0dac11b6-4a08-48d7-8d20-367b6049b4d0",
+        "seed": 8697428460472434
+      },
+      "file": "veyra-job-electronics.webp"
+    },
+    "job-cnc": {
+      "prompt": "Wide industrial editorial photograph through an open CNC machine enclosure, precision metal cutting spindle and clamped aluminum race component, clean white machine housing with blue panels, realistic workshop lighting, no people. Photorealistic premium recruitment photography for fictional Veyra Racing. White, navy and corporate blue palette. No branding, no logos, no sponsor marks, no readable text, no watermark. One coherent scene, no collage.",
+      "result": {
+        "model": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors",
+        "prompt_id": "c5ee48cf-1249-41ce-bd2e-19c3715aedbf",
+        "seed": 3119434943290292
+      },
+      "file": "veyra-job-cnc.webp"
+    }
+  },
+  "logo": {
+    "file": "static/veyra-mark.svg",
+    "method": "Original code-native vector mark",
+    "description": "Two forward-slanted strokes form an angular V in corporate blue and navy. Original Veyra Racing wordmark is set in locally hosted Inter."
+  }
+}

@@ -1,0 +1,132 @@
+{{define "docs-deploy"}}
+<div class="wrap docs">
+    {{template "sidebar" .}}
+
+    <article class="prose">
+        <h1>Deploy</h1>
+        <p class="lede">One static binary plus a <code>dist/</code> directory.
+        That's it: no node runtime in production, no separate frontend service.</p>
+
+        <h2 id="build">task build</h2>
+        <p>Two steps, run for you by the bundled Taskfile:</p>
+        <pre class="code-block" data-lang="bash"><code>$ task build
+# 1. npm run build    → dist/assets/main.js
+# 2. go build -ldflags='-s -w' -o bin/app .
+# Built bin/app (12M)</code></pre>
+        <p>The Go binary doesn't read <code>node_modules/</code> at runtime; everything
+        the browser needs is in <code>dist/assets/</code> and <code>static/</code>. <code>-s -w</code> strips the
+        debug table so the binary is meaningfully smaller (~30% in our experience).</p>
+
+        <h2 id="serve">task serve</h2>
+        <pre class="code-block" data-lang="bash"><code>$ task serve
+# sets ENVIRONMENT=production and runs ./bin/app</code></pre>
+        <p><code>ENVIRONMENT=production</code> flips the
+        <code>{{`{{if .development}}`}}</code> branch in <code>base.tmpl</code> from "load
+        from Vite dev server" to "load from <code>/dist/assets/</code>", so the same
+        templates work in both modes. It also turns on the Content-Security-Policy and
+        generic error pages. An unset value means development.</p>
+
+        <h2 id="env-vars">Environment variables</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Variable</th>
+                    <th>Default</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="mono">PORT</td>
+                    <td class="mono">8080</td>
+                    <td>HTTP listen port</td>
+                </tr>
+                <tr>
+                    <td class="mono">ENVIRONMENT</td>
+                    <td class="mono">development</td>
+                    <td><code>production</code> loads <code>/dist/</code> assets and sends the CSP</td>
+                </tr>
+                <tr>
+                    <td class="mono">VITE_DEV_SERVER</td>
+                    <td class="mono">http://localhost:3000</td>
+                    <td>Where dev mode loads the Vite assets from</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 id="output">What's in dist/</h2>
+        <pre class="code-block" data-lang="bash"><code>dist/
+└── assets/
+    └── main.js        # Vite bundle of src/main.js (htmx + your code)</code></pre>
+        <p>The stylesheet is <code>static/css/app.css</code>, plain CSS that the Go server
+        serves as written. The layout links it with <code>{{`{{asset "/static/css/app.css"}}`}}</code>,
+        which adds a content version so browsers cache it for a year. The vendored runtime
+        files in <code>static/js/</code> (<code>hyperchi-directives.js</code> and
+        <code>hyperchi-view-transitions.js</code>) are served the same way. None of them go
+        through Vite.</p>
+
+        <h2 id="docker">Docker</h2>
+        <p>Two-stage build with a static binary:</p>
+        <details class="code-gate">
+            <summary>Show Dockerfile</summary>
+            <pre class="code-block" data-lang="dockerfile"><code># --- frontend stage ---
+FROM node:20-alpine AS frontend
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+# --- go stage ---
+FROM golang:1.26-alpine AS backend
+WORKDIR /app
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+COPY --from=frontend /app/dist ./dist
+RUN CGO_ENABLED=0 go build -ldflags='-s -w' -o /out/app .
+
+# --- runtime ---
+FROM gcr.io/distroless/static
+COPY --from=backend /out/app /app
+COPY --from=backend /app/dist /dist
+COPY --from=backend /app/static /static
+COPY --from=backend /app/templates /templates
+ENV ENVIRONMENT=production PORT=8080
+EXPOSE 8080
+USER nonroot
+ENTRYPOINT ["/app"]</code></pre>
+        </details>
+
+        <h2 id="hosts">Hosting shapes</h2>
+        <ul>
+            <li><strong>VM (Hetzner, EC2, droplet)</strong>: copy the binary, the
+            <code>dist/</code>, <code>static/</code>, <code>templates/</code> dirs;
+            run under systemd. Smallest moving parts.</li>
+            <li><strong>Fly.io / Railway / Render</strong>: a Dockerfile like the one
+            above plus a port env var. Both honor <code>PORT</code> automatically.</li>
+            <li><strong>Behind a CDN</strong>: point the CDN at the Go server; cache
+            <code>/dist/*</code> and <code>/static/*</code> aggressively, leave HTML
+            uncached. The Go process becomes the origin.</li>
+        </ul>
+
+        <h2 id="security">Production checklist</h2>
+        <ul>
+            <li>Set a strong CSP. The default in <code>middleware.Security()</code>
+            permits <code>'unsafe-eval'</code> because the directive engine and
+            <code>hx-on</code> attributes use <code>new Function()</code>.</li>
+            <li>Keep CSRF protection on. <code>app.AutoMiddleware()</code> installs it,
+            and the layout sends <code>.csrfToken</code> with every htmx request.</li>
+            <li>Run tests in CI: <code>go test ./...</code></li>
+            <li>Set <code>ENVIRONMENT=production</code> at the supervisor level, not in code,
+            and a <code>SECRET_KEY</code> of 32 bytes or more if the app signs cookies or uses flash messages.</li>
+        </ul>
+
+        <p class="next">
+            <a href="/" hx-boost="true">← Back to start</a>
+            &nbsp;·&nbsp;
+            <a href="/docs/directives" hx-boost="true">Re-read directives</a>
+        </p>
+    </article>
+</div>
+{{end}}
