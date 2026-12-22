@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>{{template "site-head" .}}</head>
+<body hc-data="site()" id="top">
+{{template "site-nav" .}}
+<main id="main" class="section-space confirmation">
+  <p class="eyebrow">Multi-step form / Complete</p>
+  <h1>Form complete.</h1>
+  <p>Every step passed its check on the server, and the last one sent your browser here.</p>
+  <p class="muted mono">Draft saves handled by this process: {{ .saves }}. Forms completed: {{ .completed }}. Neither count holds your answers.</p>
+  <a class="btn btn-primary" href="/experiments/steps">Back to the experiment</a>
+</main>
+{{template "site-footer" .}}
+{{template "site-scripts" .}}
+</body>
+</html>

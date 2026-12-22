@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>{{template "site-head" .}}</head>
+<body hc-data="site()" id="top">
+{{template "site-nav" .}}
+<main id="main">
+  {{template "page-head" .}}
+  <section class="section-space index-list" aria-label="All experiments">
+    <ol role="list">
+      {{range .experiments}}
+      <li><a href="{{.URL}}"><span class="row-kind">{{.Kind}}</span><span class="row-title">{{.Title}}</span><span class="row-text">{{.Summary}}</span></a></li>
+      {{end}}
+    </ol>
+  </section>
+</main>
+{{template "site-footer" .}}
+{{template "site-scripts" .}}
+</body>
+</html>

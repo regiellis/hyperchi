@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outpost | Make room for outside</title>
+<meta name="description" content="An invented outdoor club, built with HyperChi and Alpine.js. Walk down a painted panorama and filter its trips through a JSON route.">
+<meta name="theme-color" content="#a9dcd9">
+<link rel="icon" href="/static/img/examples/outpost/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/examples/outpost.css">
+<script defer src="/static/js/outpost.js"></script>
+<script defer src="/static/js/alpine.min.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<div class="panorama">
+  <img class="land" src="/static/img/examples/outpost/panorama.webp" srcset="/static/img/examples/outpost/panorama-1080.webp 1080w, /static/img/examples/outpost/panorama.webp 1912w" sizes="(max-width: 899px) 1080px, 100vw" width="1912" height="6930" alt="A painted panorama that descends from snow peaks past a stone hut, through forest and pasture, to sea cliffs. One footpath runs all the way down." fetchpriority="high">
+  <svg class="route" viewBox="0 0 1912 6930" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" d="M1737 1412 C1734 1410 1727 1405 1716 1402 C1705 1398 1668 1391 1669 1391 C1670 1392 1712 1401 1722 1404 C1732 1407 1728 1408 1729 1410 C1731 1413 1731 1416 1729 1419 C1728 1422 1728 1423 1718 1429 C1708 1435 1691 1446 1668 1453 C1645 1459 1608 1462 1578 1469 C1548 1477 1506 1492 1491 1499 C1475 1506 1482 1502 1483 1512 C1484 1523 1491 1551 1495 1562 C1499 1572 1497 1568 1506 1575 C1515 1581 1539 1595 1547 1601 C1554 1607 1551 1608 1551 1612 C1551 1615 1556 1615 1547 1623 C1538 1630 1532 1641 1498 1655 C1464 1669 1377 1694 1344 1705 C1311 1717 1308 1719 1298 1724 C1288 1729 1289 1726 1286 1734 C1283 1741 1285 1756 1280 1768 C1274 1780 1257 1797 1254 1808 C1250 1819 1236 1821 1257 1835 C1279 1849 1355 1881 1384 1893 C1413 1905 1423 1903 1434 1907 C1445 1911 1445 1914 1447 1918 C1450 1921 1453 1924 1450 1930 C1447 1935 1446 1941 1430 1949 C1414 1958 1372 1974 1356 1983 C1340 1991 1339 1993 1335 1999 C1331 2005 1327 2005 1330 2018 C1332 2031 1346 2065 1348 2078 C1351 2091 1351 2082 1345 2094 C1339 2106 1327 2137 1312 2152 C1298 2167 1270 2173 1258 2185 C1247 2197 1255 2214 1244 2223 C1234 2232 1215 2227 1196 2239 C1177 2251 1141 2281 1129 2293 C1117 2305 1122 2302 1125 2312 C1128 2322 1145 2341 1147 2352 C1149 2363 1143 2369 1137 2375 C1131 2382 1130 2385 1112 2392 C1094 2400 1045 2412 1028 2419 C1011 2426 1018 2426 1011 2434 C1005 2442 996 2458 990 2465 C984 2473 992 2472 974 2477 C956 2483 914 2482 880 2497 C846 2512 803 2551 770 2567 C737 2583 707 2584 680 2594 C653 2604 622 2618 606 2626 C590 2634 597 2630 586 2642 C575 2655 548 2689 541 2700 C534 2712 541 2708 544 2711 C546 2713 533 2710 556 2717 C579 2724 626 2731 684 2751 C742 2770 863 2818 906 2832 C949 2846 929 2833 942 2836 C955 2839 969 2848 984 2851 C999 2854 1016 2847 1034 2855 C1052 2863 1073 2891 1092 2899 C1111 2908 1123 2899 1148 2906 C1173 2912 1216 2927 1240 2939 C1264 2951 1267 2967 1292 2980 C1317 2993 1373 3009 1392 3018 C1411 3026 1404 3026 1406 3030 C1408 3035 1406 3039 1404 3043 C1402 3047 1410 3046 1392 3057 C1374 3067 1314 3095 1294 3106 C1274 3117 1278 3118 1273 3124 C1267 3130 1263 3137 1261 3142 C1259 3147 1259 3151 1261 3156 C1263 3160 1258 3162 1272 3171 C1286 3179 1331 3197 1346 3205 C1361 3213 1359 3213 1360 3219 C1362 3224 1364 3224 1356 3238 C1349 3252 1324 3287 1315 3300 C1305 3313 1309 3310 1298 3317 C1287 3324 1273 3334 1250 3344 C1227 3354 1185 3366 1158 3379 C1131 3391 1103 3411 1088 3420 C1073 3429 1079 3423 1068 3434 C1057 3446 1039 3476 1022 3488 C1005 3501 980 3500 967 3510 C955 3519 952 3528 946 3544 C941 3560 943 3589 933 3606 C923 3624 898 3638 887 3650 C876 3662 871 3672 868 3680 C864 3688 865 3686 865 3698 C866 3710 873 3739 873 3754 C873 3769 871 3780 866 3789 C861 3797 864 3796 844 3805 C824 3814 766 3835 746 3844 C726 3854 729 3856 724 3862 C719 3868 718 3874 717 3880 C716 3886 714 3886 719 3896 C724 3906 742 3928 748 3938 C754 3948 755 3951 755 3958 C756 3965 755 3975 752 3982 C750 3989 751 3993 740 4002 C729 4011 710 4027 686 4037 C662 4047 615 4054 598 4060 C581 4066 589 4064 587 4071 C585 4078 588 4094 585 4102 C583 4109 582 4111 574 4117 C566 4122 555 4127 536 4134 C517 4141 473 4153 458 4159 C443 4164 448 4164 444 4167 C441 4170 438 4174 438 4178 C437 4181 439 4187 443 4190 C447 4194 434 4194 462 4199 C490 4203 577 4211 612 4217 C647 4222 653 4222 672 4231 C691 4241 708 4257 726 4272 C744 4287 769 4308 781 4322 C794 4336 796 4341 801 4354 C806 4367 808 4389 811 4400 C814 4411 810 4409 820 4417 C830 4426 856 4440 872 4453 C888 4466 901 4483 916 4494 C931 4505 930 4505 962 4517 C994 4530 1079 4557 1110 4569 C1141 4581 1140 4582 1150 4588 C1160 4595 1163 4596 1173 4607 C1182 4617 1198 4643 1208 4654 C1217 4665 1214 4666 1230 4675 C1246 4685 1281 4699 1304 4711 C1327 4724 1353 4741 1366 4750 C1379 4759 1378 4761 1382 4766 C1386 4771 1388 4777 1389 4782 C1390 4787 1393 4785 1388 4794 C1382 4803 1361 4826 1354 4836 C1348 4846 1348 4848 1347 4854 C1347 4860 1347 4862 1353 4872 C1359 4882 1378 4905 1384 4914 C1389 4923 1385 4923 1384 4928 C1382 4933 1385 4934 1376 4944 C1366 4954 1344 4975 1326 4986 C1308 4997 1288 5000 1268 5009 C1248 5019 1229 5023 1206 5043 C1183 5062 1144 5111 1130 5128 C1116 5146 1121 5142 1120 5148 C1119 5154 1120 5158 1123 5164 C1125 5170 1125 5173 1136 5181 C1148 5190 1179 5206 1192 5215 C1205 5224 1206 5223 1214 5236 C1222 5249 1236 5279 1240 5292 C1244 5305 1241 5309 1239 5316 C1236 5323 1238 5323 1226 5335 C1213 5346 1187 5369 1164 5385 C1141 5402 1104 5421 1088 5433 C1073 5445 1075 5450 1071 5456 C1068 5462 1068 5467 1068 5472 C1068 5477 1066 5478 1072 5488 C1078 5498 1097 5519 1105 5534 C1113 5549 1118 5569 1120 5580 C1123 5591 1122 5594 1121 5600 C1119 5606 1129 5604 1112 5617 C1096 5631 1050 5668 1022 5682 C994 5697 968 5693 942 5705 C916 5717 891 5744 864 5755 C837 5767 802 5764 778 5772 C754 5780 733 5797 718 5803 C703 5809 701 5810 686 5808 C671 5805 648 5795 628 5790 C608 5785 596 5790 568 5778 C540 5766 509 5730 462 5717 C415 5703 323 5700 288 5699 C253 5697 270 5700 252 5706 C234 5713 208 5723 180 5739 C152 5756 106 5794 86 5806 C66 5818 78 5811 62 5812 C46 5813 2 5812 -10 5812"/></svg>
+
+  <header>
+    <a class="wordmark" href="#top">Outpost</a>
+    <nav aria-label="Main"><a href="#idea">The idea</a><a href="#trips">Find your trip</a><a href="#questions">Good to know</a></nav>
+  </header>
+
+  <section class="summit">
+    <h1>Make room for outside</h1>
+    <p>A walking club for people in no hurry. Follow the path down to the sea.</p>
+  </section>
+
+  {{range $i, $trip := .Result}}<a class="pin pin-{{$i}}" href="#trips">{{$trip.Name}}</a>
+  {{end}}
+
+  <section class="sign sign-idea" id="idea">
+    <h2>Less itinerary</h2>
+    <p>A path worth following. A meal worth slowing down for. A few people you are glad you met. Outpost keeps the plan short so there is time for all three.</p>
+  </section>
+  <section class="sign sign-together">
+    <h2>Walk together</h2>
+    <p>Groups are small enough to talk, to be quiet, and to change the plan when the weather does.</p>
+  </section>
+  <section class="sign sign-care">
+    <h2>Leave it as you found it</h2>
+    <p>Stay on the trail, carry your rubbish out, and spend your money with the people who live there.</p>
+  </section>
+  <section class="sign sign-curious">
+    <h2>Nobody is first</h2>
+    <p>You do not need to be fast. Bring a little preparation and some curiosity.</p>
+  </section>
+  <section class="shore">
+    <p>The best part might be the view. It might also be the way there.</p>
+    <a class="button" href="#trips">Find your trip</a>
+  </section>
+</div>
+
+<section class="trips" id="trips" x-data="tripFinder">
+  <div class="map" aria-hidden="true">
+    <img src="/static/img/examples/outpost/panorama-map.webp" width="520" height="1885" alt="" loading="lazy">
+    {{range $i, $trip := .Result}}<i class="dot dot-{{$i}}" :class="{ off: terrain !== 'all' && terrain !== '{{$trip.Terrain}}' }"></i>{{end}}
+  </div>
+  <div class="finder">
+    <h2>Where to walk</h2>
+    <p class="finder-note">Four example trips. The prices are samples, per person, and nothing here can be booked.</p>
+    <form @submit.prevent="load">
+      <label for="terrain">Choose your landscape</label>
+      <select id="terrain" name="terrain" x-model="terrain"><option value="all">Every landscape</option><option value="mountain">Mountain</option><option value="coast">Coast</option><option value="forest">Forest</option></select>
+      <button type="submit" class="button" :disabled="loading">Find trips</button>
+    </form>
+    <noscript><p>All four trips are listed below. Turn on JavaScript to filter them.</p></noscript>
+    <p class="status" x-cloak x-show="loading" role="status">Looking for trips…</p>
+    <div class="status" x-cloak x-show="error" role="alert"><p x-text="error"></p><button type="button" class="again" @click="load">Try again</button></div>
+    <p class="status" x-cloak x-show="loaded && !loading && !error" aria-live="polite" x-text="summary"></p>
+    <div class="trip-list" x-show="!loaded">{{range .Result}}<article class="trip"><h3>{{.Name}}</h3><p class="terrain">{{.Days}} days, {{.Terrain}}</p><p class="about">{{.Description}}</p><p class="cost">${{.Price}}</p></article>{{end}}</div>
+    <div class="trip-list" x-cloak x-show="loaded" :aria-busy="loading"><template x-for="trip in trips" :key="trip.name"><article class="trip"><h3 x-text="trip.name"></h3><p class="terrain" x-text="trip.days + ' days, ' + trip.terrain"></p><p class="about" x-text="trip.description"></p><p class="cost" x-text="'$' + trip.price"></p></article></template></div>
+    <p x-cloak x-show="loaded && trips.length === 0 && !loading && !error">No trips for this landscape yet. Try another landscape.</p>
+  </div>
+</section>
+
+<section class="packing" id="packing">
+  <h2>Pack light, come prepared</h2>
+  <ul>
+    <li><img src="/static/img/examples/outpost/boots.webp" width="760" height="655" alt="" loading="lazy"><p>Boots you trust, and layers for the weather.</p></li>
+    <li><img src="/static/img/examples/outpost/pack.webp" width="574" height="800" alt="" loading="lazy"><p>A day pack with water and something to eat.</p></li>
+    <li><img src="/static/img/examples/outpost/flask.webp" width="460" height="690" alt="" loading="lazy"><p>A hot drink, and any medication you need.</p></li>
+    <li><img src="/static/img/examples/outpost/map.webp" width="820" height="606" alt="" loading="lazy"><p>The route and the forecast, read before you set out.</p></li>
+  </ul>
+  <p>This is a starting point for imagining a trip, not guidance for a real route.</p>
+</section>
+
+<section class="questions" id="questions">
+  <img src="/static/img/examples/outpost/hut.webp" width="1198" height="839" alt="A small stone hut with a red door and smoke rising from its chimney" loading="lazy">
+  <div>
+    <h2>Good to know</h2>
+    <details><summary>Do I need hiking experience?</summary><p>The trips run from gentle woodland walks to a longer mountain traverse. A real club would explain the fitness and equipment each route needs.</p></details>
+    <details><summary>Can I join one of these trips?</summary><p>No. The club, the trips, and the prices are invented. The finder makes a real JSON request, but no booking service sits behind it.</p></details>
+    <details><summary>Is my search stored?</summary><p>This example asks for no personal information and saves none. The landscape you choose is sent as a query parameter.</p></details>
+  </div>
+</section>
+</main>
+<footer>
+  <p class="wordmark">Outpost</p>
+  <p>An invented walking club and a working HyperChi example, with Alpine.js reading a JSON route.</p>
+  <nav aria-label="About this example"><a href="/docs/alpine">How this page works</a><a href="/showcase">Back to HyperChi</a><a href="#top">Back to the summit</a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{{define "layout-base"}}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{with .title}}{{.}} · {{end}}Homelab search</title>
+<meta name="description" content="Look up any manual, note, config, or script in this library.">
+<meta name="htmx-config" content='{"transitions":false}'>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/archivo-narrow-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/archivo-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/app.css">
+<script src="/static/js/theme.js"></script>
+{{/* In <head> with defer, not at the end of <body>: htmx 4 restores history by
+     swapping the body, and scripts there would run a second time. */}}
+<script defer src="/static/js/htmx.min.js"></script>
+<script defer src="/hyperchi/js/hx-sse.js"></script>
+<script defer src="/static/js/hyperchi-directives.js"></script>
+<script defer src="/static/js/app.js"></script>
+</head>
+<body hc-data="app()" hc-on:keydown="onKey($event)">
+<a class="skip" href="#main">Skip to the listings</a>
+<header class="topline">
+  <a class="name" href="/">Homelab search</a>
+  <button class="theme" type="button" hc-on:click="toggleTheme()"><span class="to-film">Read on film<span class="sr-only"> (dark theme)</span></span><span class="to-paper">Read on paper<span class="sr-only"> (light theme)</span></span></button>
+</header>
+{{/* The form spans the masthead and the page edge: the thumb tabs are its type
+     filter, so they submit with it and work without scripts. */}}
+<form id="search" role="search" action="/" method="get"
+      hx-get="/" hx-target="#main" hx-swap="innerHTML show:top showTarget:body" hx-trigger="input delay:200ms, submit" hx-sync="this:replace" hx-indicator="#search-indicator">
+  <div class="masthead">
+    <label class="sr-only" for="q">Search the library</label>
+    <div class="line">
+      <input id="q" name="q" type="search" value="{{.q}}" placeholder="Look something up" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" enterkeyhint="search" aria-keyshortcuts="/" aria-controls="main">
+      <span id="search-indicator" class="indicator" aria-hidden="true"></span>
+    </div>
+    <p class="under">
+      <label for="tag">Under</label>
+      <select id="tag" name="tag">
+        <option value="">every subject</option>
+        {{range .tags}}<option value="{{.Name}}"{{if eq .Name (print $.tag)}} selected{{end}}>{{.Name}} ({{.Count}})</option>{{end}}
+      </select>
+      <noscript><button class="text-btn" type="submit">Look it up</button></noscript>
+    </p>
+  </div>
+  <fieldset class="tabs">
+    <legend class="sr-only">Document type</legend>
+    <div class="tab-stack">
+      <label class="tab"><input type="radio" name="type" value=""{{if not .type}} checked{{end}}><span class="tab-name">all</span></label>
+      {{range .types}}<label class="tab"><input type="radio" name="type" value="{{.Name}}"{{if eq .Name (print $.type)}} checked{{end}}><span class="tab-name">{{.Name}}</span> <span class="tab-count">{{.Count}}</span></label>
+      {{end}}
+    </div>
+  </fieldset>
+</form>
+<main id="main" tabindex="-1">{{.content}}</main>
+<footer class="colophon">
+  <section id="index-status" class="printer" aria-label="Index status" {{sseConnect "/events?channels=index-status"}} hx-swap="innerHTML">{{template "index-status-body" .}}</section>
+  <section class="keys" aria-labelledby="keys-heading">
+    <h2 id="keys-heading">Keys</h2>
+    <dl>
+      <div><dt><kbd>/</kbd></dt><dd>write in the search line</dd></div>
+      <div><dt><kbd>j</kbd> <kbd>k</kbd> or <kbd>↓</kbd> <kbd>↑</kbd></dt><dd>next and previous entry</dd></div>
+      <div><dt><kbd>→</kbd> <kbd>←</kbd></dt><dd>across the columns</dd></div>
+      <div><dt><kbd>Enter</kbd></dt><dd>open the entry</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>leave the search line</dd></div>
+    </dl>
+  </section>
+</footer>
+</body>
+</html>
+{{end}}

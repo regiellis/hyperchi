@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>{{template "site-head" .}}</head>
+<body hc-data="site()" id="top">
+{{template "site-nav" .}}
+<main id="main">
+  {{template "page-head" .}}
+  <div class="section-space shelf-stack">
+    <section aria-labelledby="sites-title">
+      <h2 id="sites-title">In production</h2>
+      <ul class="shelf shelf-lead" role="list">{{range .sites}}{{template "showcase-card" .}}{{end}}</ul>
+    </section>
+    <section aria-labelledby="apps-title">
+      <h2 id="apps-title">Apps to read and run</h2>
+      <p>Each one is its own Go module under <code>examples/</code>, with tests and a README. Clone the repository and start any of them with <code>go run .</code></p>
+      <ul class="shelf" role="list">{{range .apps}}{{template "showcase-card" .}}{{end}}</ul>
+    </section>
+    <section aria-labelledby="pages-title">
+      <h2 id="pages-title">Other template engines</h2>
+      <p>Three invented companies, served from here, each on a different engine.</p>
+      <ul class="shelf" role="list">{{range .pages}}{{template "showcase-card" .}}{{end}}</ul>
+    </section>
+  </div>
+</main>
+{{template "site-footer" .}}
+{{template "site-scripts" .}}
+</body>
+</html>
+
+{{define "showcase-card"}}
+<li class="shelf-card">
+  <img src="{{asset .Image}}" alt="{{.Alt}}" width="1200" height="750" loading="lazy" decoding="async">
+  <h3><a href="{{.Page}}">{{.Name}}</a></h3>
+  <span class="row-kind">{{.Kind}}</span>
+  <p>{{.Summary}}</p>
+</li>
+{{end}}
+
+{{define "showcase-row"}}<a class="showcase-row{{if .first}} current{{end}}" href="{{.site.Page}}" data-image="{{asset .site.Image}}" hc-on:mouseenter="showSite($event)" hc-on:focus="showSite($event)"><img src="{{asset .site.Image}}" alt="" width="1200" height="750" loading="lazy" decoding="async"><span class="row-title">{{.site.Name}}</span><span class="row-kind">{{.site.Kind}}</span></a>{{end}}

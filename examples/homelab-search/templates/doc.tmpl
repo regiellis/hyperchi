@@ -1,0 +1,43 @@
+{{define "doc"}}{{with .doc}}<article class="doc" aria-labelledby="doc-title">
+  <div class="doc-head">
+    <p class="crumbs"><a href="/">Library</a> / <span class="path">{{.Path}}</span></p>
+    <h1 id="doc-title">{{.Title}}</h1>
+  </div>
+  <div class="margin">
+    <dl class="facts">
+      <div><dt>Type</dt><dd><a href="/?type={{.Type}}">{{.Type}}</a></dd></div>
+      <div><dt>Size</dt><dd>{{bytes .Size}}</dd></div>
+      <div><dt>Changed</dt><dd><time datetime="{{.Modified.Format "2006-01-02T15:04:05Z07:00"}}">{{.Modified.Format "2 Jan 2006, 15:04"}}</time></dd></div>
+      {{- with .Tags}}
+      <div><dt>See also</dt><dd>{{range $i, $tag := .}}{{if $i}}, {{end}}<a href="/?tag={{$tag}}">{{$tag}}</a>{{end}}</dd></div>
+      {{- end}}
+      <div><dt>File</dt><dd>{{if .Searchable}}<a href="/raw/{{.Path}}">Raw</a>, {{end}}<a href="/raw/{{.Path}}?download=1" download>Download</a></dd></div>
+    </dl>
+    {{- with $.outline}}
+    <nav class="outline" aria-label="Outline">
+      {{- range .}}<a class="l{{.Level}}" href="#{{.ID}}">{{.Text}}</a>{{end}}
+    </nav>
+    {{- end}}
+  </div>
+  <div class="sheet">
+  {{- with $.note}}<p class="note">{{.}}</p>{{end}}
+  {{- if $.html}}
+    <div class="prose{{if $.hideFirstH1}} hide-first-h1{{end}}">{{$.html}}</div>
+  {{- else if $.lines}}
+    <div class="code" role="region" aria-label="Contents of {{.Path}}" tabindex="0">
+      <table><tbody>
+        {{- range $.lines}}<tr id="L{{.N}}"><td class="ln"><a href="#L{{.N}}">{{.N}}</a></td><td class="lc">{{.Text}}</td></tr>{{end}}
+      </tbody></table>
+    </div>
+  {{- else}}
+    <div class="empty">
+      <span class="plate plate-ledger" aria-hidden="true"></span>
+      <div>
+        <h2>This file is listed, not shown.</h2>
+        <p>{{if .Reason}}Reason: {{.Reason}}. {{end}}Download it to open it with another program.</p>
+        <p><a class="primary" href="/raw/{{.Path}}?download=1" download>Download</a></p>
+      </div>
+    </div>
+  {{- end}}
+  </div>
+</article>{{end}}{{end}}

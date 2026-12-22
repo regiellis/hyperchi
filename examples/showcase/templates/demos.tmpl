@@ -1,0 +1,95 @@
+{{/* The live parts of the experiments, and the fragments their routes return. */}}
+
+{{define "flow-stage"}}
+<div class="flow-stage" data-scene="flow" aria-hidden="true"><span class="flow-from">request</span><span class="flow-go">Go</span><span class="flow-to">response</span></div>
+{{end}}
+
+{{define "metrics-live"}}
+<div id="proof" class="live-strip"><span class="live-caption">This server, right now.<span class="flow-note"> Each dot is a request it answered.</span></span><div class="strip" data-stream="/sse?channels=metrics" hx-swap="innerHTML">
+  <div class="metric"><div class="val mono">…</div><div class="lab">requests / sec</div></div><div class="metric"><div class="val mono">…</div><div class="lab">requests total</div></div><div class="metric"><div class="val mono">…</div><div class="lab">uptime</div></div><div class="metric"><div class="val mono">connecting</div><div class="lab">live via SSE</div></div></div></div>
+{{end}}
+
+{{define "metrics-strip"}}<div class="metric"><div class="val mono">{{.recent}}</div><div class="lab">requests / sec</div></div><div class="metric"><div class="val mono">{{.total}}</div><div class="lab">requests total</div></div><div class="metric"><div class="val mono">{{.uptime}}</div><div class="lab">uptime</div></div><div class="metric"><div class="val mono">live</div><div class="lab"><span class="live-dot on"></span> via SSE</div></div>{{end}}
+
+{{define "echo-stage"}}
+<div class="pane-heading"><span>Your browser</span><span>HTML</span></div>
+<div class="result-stage"><span class="request-symbol" aria-hidden="true">↗</span><div id="echo-out" aria-live="polite"><p class="muted">Nothing sent yet.</p></div><div class="button-row"><button id="send-request" class="btn btn-primary" hx-get="/demo/echo" hx-target="#echo-out" hx-disable="this">Send a request</button><button class="btn btn-ghost" hx-get="/demo/echo?format=json" hx-target="#echo-out" hx-disable="this">Try JSON</button></div></div>
+{{end}}
+
+{{define "echo-result"}}<div class="well mono"><div>negotiated: <b>{{if .htmx}}htmx request, HTML back for {{.target}}{{else}}direct request, HTML back{{end}}</b></div><div class="muted">{{.method}} {{.path}} at {{.served}}</div></div>{{end}}
+
+{{define "demo-round-trip"}}
+<div class="request-workbench">
+  <div class="workbench-code"><div class="pane-heading"><span>The button</span><span>HTML</span></div><pre><code>&lt;<span class="syntax-accent">button</span>
+  <span class="syntax-key">hx-get</span>=<span class="syntax-string">"/demo/echo"</span>
+  <span class="syntax-key">hx-target</span>=<span class="syntax-string">"#echo-out"</span>&gt;
+  Send a request
+&lt;/<span class="syntax-accent">button</span>&gt;
+
+&lt;<span class="syntax-accent">div</span> <span class="syntax-key">id</span>=<span class="syntax-string">"echo-out"</span>&gt;&lt;/<span class="syntax-accent">div</span>&gt;</code></pre></div>
+  <div class="workbench-result">{{template "echo-stage"}}</div>
+</div>
+{{end}}
+
+{{define "demo-live-metrics"}}
+<div class="demo-wide">{{template "flow-stage"}}{{template "metrics-live"}}</div>
+{{end}}
+
+{{define "demo-room"}}
+<div class="demo-panel" hx-ws:connect="/ws?rooms=activity">
+  <div id="activity-log" class="feed" aria-live="polite"><div class="feed-item"><span class="tag">room</span><div class="muted">You are in. Lines show up here as people send them.</div></div></div>
+  <form class="message-form" hx-post="/activity/send" hx-swap="none"><label class="sr-only" for="message">Message to the room</label><input id="message" name="message" placeholder="Say hello to another tab" required maxlength="140" autocomplete="off"><button class="btn btn-primary" type="submit">Send</button></form>
+</div>
+{{end}}
+
+{{define "activity-line"}}<div class="feed-item"><span class="tag live mono">ws</span><div><div class="who">visitor</div><div>{{.text}}</div><div class="when">{{.sent}}</div></div></div>{{end}}
+
+{{define "demo-search"}}
+<div class="demo-panel">
+  <label class="demo-label" for="search">Search the changelog</label>
+  <input id="search" name="q" placeholder="Try upload, studio, or session" autocomplete="off" hx-get="/patterns/search" hx-trigger="input changed delay:300ms, search" hx-target="#search-results">
+  <div id="search-results" class="search-found" aria-live="polite"></div>
+  <div id="changelog-list" class="feed changelog-list" tabindex="0" role="region" aria-label="Changelog" hx-get="/patterns/changelog?page=1" hx-trigger="load" hx-swap="innerHTML"></div>
+</div>
+{{end}}
+
+{{define "demo-uploads"}}
+<div class="demo-panel">
+  <form hx-post="/upload" hx-target="#upload-out" hx-encoding="multipart/form-data" class="stack"><label class="dropzone">Choose a file to check<input type="file" name="file" required></label><button class="btn btn-primary" type="submit">Check the file</button></form>
+  <div id="upload-out" aria-live="polite"></div>
+</div>
+{{end}}
+
+{{define "upload-result"}}{{if .upload.Valid}}<div class="well"><b class="mono verdict-ok">accepted</b>{{range .upload.Files}}<div class="mono">{{.SafeFilename}}, {{.Size}} bytes, {{.ContentType}}</div>{{end}}<p class="muted">Checked and dropped. This site does not store it.</p></div>{{else}}<div class="well refused"><b class="mono verdict-no">refused</b><ul>{{range .upload.Errors}}<li>{{.}}</li>{{end}}</ul></div>{{end}}{{end}}
+
+{{define "demo-steps"}}
+<div class="demo-panel panel wizard"><div id="wizard" hx-get="/waitlist?step=1" hx-trigger="load" hx-swap="innerHTML"></div></div>
+{{end}}
+
+{{define "demo-lens"}}
+<div class="lens-lab">
+  <div class="lens-stage sculpture" data-scene="horizon" data-framing="lab" data-filterable data-still data-pointer data-filter="{{.lens.Filter}}" data-cell="{{.lens.Cell}}" data-spin="{{.lens.Spin}}" data-tilt="{{.lens.Tilt}}" role="img" aria-label="A black hole and its glowing disk, drawn through the chosen filter">
+    <img class="sculpture-poster" src="{{asset "/static/img/heads/lens.webp"}}" alt="" width="1200" height="1200">
+  </div>
+  <form class="lens-controls" action="/experiments/lens" hx-get="/experiments/lens/settings" hx-target="#lens-panel" hx-swap="outerHTML" hx-trigger="change, input delay:180ms">
+    <fieldset class="lens-filters"><legend>Filter</legend>
+      {{$on := .lens.Filter}}{{range .filters}}<label><input type="radio" name="filter" value="{{.Name}}"{{if eq .Name $on}} checked{{end}}><span>{{.Label}}</span></label>{{end}}
+    </fieldset>
+    <label class="lens-range"><span>Cell size</span><input type="range" name="cell" min="4" max="24" value="{{.lens.Cell}}"></label>
+    <label class="lens-range"><span>Spin</span><input type="range" name="spin" min="0" max="300" step="10" value="{{.lens.Spin}}"></label>
+    <label class="lens-range"><span>Tilt</span><input type="range" name="tilt" min="4" max="40" value="{{.lens.Tilt}}"></label>
+    <noscript><button class="btn btn-primary" type="submit">Apply</button></noscript>
+    {{template "lens-panel" .}}
+    {{template "motion-control"}}
+  </form>
+</div>
+{{end}}
+
+{{define "lens-panel"}}
+{{$on := .lens.Filter}}
+<div id="lens-panel" class="lens-panel" aria-live="polite">
+  {{range .filters}}{{if eq .Name $on}}<p>{{.Note}}</p>{{end}}{{end}}
+  <p class="lens-header mono">{{.lens.Header}}</p>
+  <a class="text-link" href="{{.lens.Link}}">Link to this picture</a>
+</div>
+{{end}}

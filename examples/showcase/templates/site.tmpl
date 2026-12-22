@@ -1,0 +1,81 @@
+{{define "site-head"}}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .title }}</title>
+<meta name="description" content="{{or (get . "description") "A full-stack htmx framework for Go. Routing, templates, live updates, sessions, and SQLite in one module, shipped as one binary."}}">
+<meta property="og:title" content="{{ .title }}">
+<meta property="og:description" content="{{or (get . "description") "A full-stack htmx framework for Go. Go on the server, HTML in the browser."}}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/static/img/og.png">
+<meta name="twitter:image" content="/static/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{asset "/static/img/favicon.svg"}}" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{asset "/static/css/showcase.css"}}">
+<meta name="htmx-config" content='{"transitions":false,"defaultTimeout":0}'>
+<script src="{{asset "/static/js/theme.js"}}"></script>
+<noscript><style>.theme-control,.menu-toggle,.motion-control,.filter-picker{display:none!important}.desktop-nav{display:flex;flex-wrap:wrap;gap:18px}.site-header{height:auto;min-height:88px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}.desktop-nav{order:3;width:100%}</style></noscript>
+{{end}}
+
+{{define "site-nav"}}
+{{$current := get . "current"}}<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="HyperChi home"><span class="brand-mark" aria-hidden="true"></span><span>hyper<b>chi</b></span></a>
+  <nav class="desktop-nav" aria-label="Primary">
+    <a href="/"{{if eq $current "home"}} aria-current="page"{{end}}>Overview</a>
+    <a href="/experiments"{{if eq $current "experiments"}} aria-current="page"{{end}}>Experiments</a>
+    <a href="/tools"{{if eq $current "tools"}} aria-current="page"{{end}}>Tools</a>
+    <a href="/showcase"{{if eq $current "showcase"}} aria-current="page"{{end}}>Showcase</a>
+    <a href="/docs"{{if eq $current "docs"}} aria-current="page"{{end}}>Documentation</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="theme-control" hc-on:click="toggleTheme()" aria-label="Toggle color theme"><span aria-hidden="true">◐</span></button>
+    <a class="source-link" href="https://github.com/regiellis/hyperchi">GitHub <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" hc-on:click="menu = !menu" hc-bind:aria-expanded="menu" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hc-show="menu" hc-cloak>
+    <a href="/"{{if eq $current "home"}} aria-current="page"{{end}}>Overview</a>
+    <a href="/experiments"{{if eq $current "experiments"}} aria-current="page"{{end}}>Experiments</a>
+    <a href="/tools"{{if eq $current "tools"}} aria-current="page"{{end}}>Tools</a>
+    <a href="/showcase"{{if eq $current "showcase"}} aria-current="page"{{end}}>Showcase</a>
+    <a href="/docs"{{if eq $current "docs"}} aria-current="page"{{end}}>Documentation</a>
+  </nav>
+</header>
+{{end}}
+
+{{define "site-footer"}}
+<footer class="site-footer">
+  <div class="footer-top">
+    <a class="brand" href="/">hyper<b>chi</b></a>
+    <nav class="footer-nav" aria-label="Footer"><a href="/experiments">Experiments</a><a href="/tools">Tools</a><a href="/showcase">Showcase</a><a href="/docs">Documentation</a><a href="https://github.com/regiellis/hyperchi">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </div>
+  <div class="footer-word" aria-hidden="true">hyperchi<span>_</span></div>
+  <div class="footer-bottom"><span>{{.version}}. Go on the server, HTML in the browser.</span><a href="https://github.com/regiellis/hyperchi/blob/main/LICENSE">Open source license</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+</footer>
+{{end}}
+
+{{define "site-scripts"}}
+<script src="{{asset "/static/js/htmx.min.js"}}"></script>
+<script src="{{asset "/static/js/hyperchi-directives.js"}}"></script>
+<script type="module" src="{{asset "/static/js/site.js"}}"></script>
+{{end}}
+
+{{/* page-head is the dark band that opens an index page: the black hole behind
+     one filter, with the poster captured from the same framing. */}}
+{{define "page-head"}}
+<section class="page-head" data-pointer>
+  <div class="sculpture" data-scene="horizon" data-framing="head" data-filter="{{.head.Filter}}" data-cell="{{.head.Cell}}">
+    <picture>
+      <source media="(max-width: 767px)" srcset="{{asset (printf "/static/img/heads/%s-mobile.webp" .head.Filter)}}">
+      <img class="sculpture-poster" src="{{asset (printf "/static/img/heads/%s.webp" .head.Filter)}}" alt="" width="1600" height="533" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="page-head-copy">
+    <h1 data-enter>{{.head.Title}}</h1>
+    <p data-enter>{{.head.Lede}}</p>
+  </div>
+  {{template "motion-control"}}
+</section>
+{{end}}
+
+{{define "motion-control"}}<button class="motion-control" hc-on:click="toggleMotion()" hc-bind:aria-pressed="paused" aria-pressed="false" hc-text="paused ? 'Play motion' : 'Pause motion'">Pause motion</button>{{end}}

@@ -1,0 +1,71 @@
+{{define "games"}}
+<header class="page-head">
+  <h1>Three games about keeping things running</h1>
+  <p class="lede">A wall, a clock, a ferry. Each one is small, quiet, and finished with care.</p>
+</header>
+{{- range $i, $game := .games}}
+<article class="gallery" data-game="{{$game.Slug}}">
+  <div class="gallery-art">
+    {{template "painting" (dict "img" $game.Cover "sizes" "max(100vw, 60rem)" "eager" (eq $i 0))}}
+    <h2><a href="{{$game.Path}}">{{$game.Title}}</a></h2>
+  </div>
+  <div class="gallery-copy">
+    <p class="gallery-line">{{$game.Tagline}}</p>
+    <div>
+      <p>{{$game.Summary}}</p>
+      <p class="world-facts">{{$game.Genre}}. {{$game.Status}}. {{join $game.Platforms ", "}}.</p>
+      <a class="text-link" href="{{$game.Path}}">Open {{$game.Title}}</a>
+    </div>
+  </div>
+</article>
+{{- end}}
+{{end}}
+
+{{/* The game page. Its colors and the way its title meets the key art come
+     from data-game on <body>. */}}
+{{define "game"}}{{with .game}}
+<article class="game">
+  <header class="game-hero">
+    <div class="game-art">{{template "painting" (dict "img" .Cover "sizes" "max(100vw, 150vh)" "eager" true)}}</div>
+    <h1>{{range split .Title " "}}<span>{{.}}</span> {{end}}</h1>
+    <div class="game-pitch">
+      <p class="game-line">{{.Tagline}}</p>
+      <div class="actions">{{template "stores" .}}</div>
+      <p class="world-facts">{{.Genre}}. {{.Status}}.</p>
+    </div>
+  </header>
+
+  <div class="game-body">
+    <div class="prose">{{.Body}}</div>
+    <aside class="facts" aria-labelledby="facts-heading">
+      <h2 id="facts-heading">At a glance</h2>
+      <dl>
+        {{- range .Facts}}
+        <div><dt>{{.Label}}</dt><dd>{{.Value}}</dd></div>
+        {{- end}}
+      </dl>
+      <p><a class="text-link" href="/press#{{.Slug}}">Press kit and key art</a></p>
+    </aside>
+  </div>
+
+  <section class="paintings" aria-labelledby="scenes-heading">
+    <h2 id="scenes-heading">Painted scenes</h2>
+    {{- range .Screens}}
+    <figure>
+      {{template "painting" (dict "img" . "sizes" "100vw" "plain" true)}}
+      <figcaption>{{.Alt}}.</figcaption>
+    </figure>
+    {{- end}}
+  </section>
+
+  {{- with $.posts}}
+  <section class="game-log" aria-labelledby="game-posts-heading">
+    <h2 id="game-posts-heading">From the devlog</h2>
+    <ol class="log">
+      {{- range .}}{{template "post-item" (dict "post" . "hx" false)}}{{end}}
+    </ol>
+    <p class="log-more"><a class="text-link" href="/devlog">Every post</a></p>
+  </section>
+  {{- end}}
+</article>
+{{end}}{{end}}

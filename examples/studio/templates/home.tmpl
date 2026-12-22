@@ -1,0 +1,120 @@
+{{/* The home page opens in the dark. lamp.js draws the hero painting and lets
+     the visitor's lamp light it; without script, without WebGL, or with
+     reduced motion the CSS leaves a finished still, lit at the ferryman's
+     lantern. data-sea tells the shader where the water is: the horizon, the
+     hull's left and right ends, and the hull's waterline, as fractions of the
+     picture. */}}
+{{define "home"}}
+{{with .flagship}}
+<section class="scene hero" data-lamp data-sea="0.485 0.34 0.93 0.75" aria-labelledby="hero-title">
+  <img class="scene-painting" src="{{asset "/static/img/scenes/night-crossing.webp"}}" srcset="{{asset "/static/img/scenes/night-crossing-1100.webp"}} 1100w, {{asset "/static/img/scenes/night-crossing.webp"}} 2048w" sizes="max(100vw, 150vh)" alt="The ferry Marguerite under way at night past snowy islands, her deck lanterns burning, while the ferryman leans over the one at the bow" width="2048" height="1365" fetchpriority="high">
+  <div class="scene-copy">
+    <h1 id="hero-title" data-lit>{{.Title}}</h1>
+    <p class="hero-line">{{.Tagline}}</p>
+    <div class="actions">
+      {{- with index .Stores 0}}
+      <a class="button" href="{{.URL}}" rel="external">{{if eq $.flagship.StatusKind "released"}}Buy on{{else}}Wishlist on{{end}} {{.Label}}</a>
+      {{- end}}
+      <a class="text-link" href="{{.Path}}">About the game</a>
+      <p>{{.Status}}</p>
+    </div>
+  </div>
+</section>
+<script defer src="{{asset "/static/js/lamp.js"}}"></script>
+{{end}}
+
+{{range .games}}
+{{- if eq .Slug "lamplit-crossing"}}{{template "world-crossing" .}}
+{{- else if eq .Slug "pocket-orrery"}}{{template "world-orrery" .}}
+{{- else if eq .Slug "drystone"}}{{template "world-drystone" .}}
+{{- else}}{{template "world" .}}{{end}}
+{{- end}}
+
+<section class="home-log" aria-labelledby="devlog-heading">
+  <h2 id="devlog-heading">From the devlog</h2>
+  <ol class="log">
+    {{- range .posts}}{{template "post-item" (dict "post" . "hx" false)}}{{end}}
+  </ol>
+  <p class="log-more"><a class="text-link" href="/devlog">Every post</a></p>
+</section>
+
+<section class="signup-band" aria-labelledby="newsletter-heading">
+  <div class="hung-lantern"><img src="{{asset "/static/img/lantern.webp"}}" alt="" width="420" height="930" loading="lazy" decoding="async"></div>
+  <div>
+    <h2 id="newsletter-heading">Hear when the ferry sails</h2>
+    <p>Get each devlog post as it goes up, or one email on the day <em>The Lamplit Crossing</em> enters Early Access. Nothing else.</p>
+    {{template "newsletter-form" .}}
+  </div>
+</section>
+{{end}}
+
+{{/* Each game has its own world on the home page, laid out around its own
+     paintings. A game without one yet gets the plain "world" below. */}}
+{{define "world-crossing"}}
+<section class="beams" data-game="{{.Slug}}" aria-labelledby="world-crossing">
+  {{template "painting" (dict "img" (index .Screens 1) "sizes" "max(100vw, 110rem)")}}
+  <div class="beams-copy">
+    <h2 id="world-crossing">Eleven islands, one long winter</h2>
+    <p><span class="shore"></span><span class="shore"></span>{{.Summary}}</p>
+  </div>
+</section>
+{{end}}
+
+{{define "world-orrery"}}
+<section class="orrery" data-game="{{.Slug}}" aria-labelledby="world-orrery">
+  <div class="orbits">
+    <div class="orbit orbit-far" aria-hidden="true"></div>
+    <div class="orbit orbit-near"><div class="planet">{{template "painting" (dict "img" (index .Screens 0) "sizes" "40vw" "plain" true)}}</div></div>
+    <div class="sun">{{template "painting" (dict "img" (index .Screens 1) "sizes" "(min-width: 60rem) 85vw, 160vw")}}</div>
+    <svg class="rim" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><path id="rim-path" d="M22 500a478 478 0 0 1 956 0" fill="none"/><text text-anchor="middle"><textPath href="#rim-path" startOffset="50%">{{.Tagline}}</textPath></text></svg>
+  </div>
+  <div class="orrery-copy">
+    <h2 id="world-orrery"><a href="{{.Path}}">{{.Title}}</a></h2>
+    <p class="sr-only">{{.Tagline}}</p>
+    <p>{{.Summary}}</p>
+    <p class="world-facts">{{.Status}}. {{join .Platforms ", "}}.</p>
+    <div class="actions">
+      {{- with index .Stores 0}}
+      <a class="button" href="{{.URL}}" rel="external">Buy on {{.Label}}</a>
+      {{- end}}
+      <a class="text-link" href="{{.Path}}">Look inside</a>
+    </div>
+  </div>
+</section>
+{{end}}
+
+{{define "world-drystone"}}
+<section class="drystone" data-game="{{.Slug}}" aria-labelledby="world-drystone">
+  <div class="drystone-view">
+    {{template "painting" (dict "img" .Cover "sizes" "max(100vw, 70rem)")}}
+    <h2 id="world-drystone"><a href="{{.Path}}">{{.Title}}</a></h2>
+  </div>
+  <div class="drystone-ground">
+    {{- with index .Screens 0}}
+    <div class="fields">
+      {{template "painting" (dict "img" . "sizes" "(min-width: 60rem) 120vw, 180vw")}}
+      {{template "painting" (dict "img" . "sizes" "(min-width: 60rem) 120vw, 180vw" "plain" true)}}
+      {{template "painting" (dict "img" . "sizes" "(min-width: 60rem) 120vw, 180vw" "plain" true)}}
+      {{template "painting" (dict "img" . "sizes" "(min-width: 60rem) 120vw, 180vw" "plain" true)}}
+    </div>
+    {{- end}}
+    <p class="drystone-line">{{.Tagline}}</p>
+    <p>{{.Summary}}</p>
+    <p class="world-facts">{{.Status}}. {{join .Platforms ", "}}.</p>
+    <div class="actions">
+      {{- with index .Stores 0}}
+      <a class="button" href="{{.URL}}" rel="external">Buy on {{.Label}}</a>
+      {{- end}}
+      <a class="text-link" href="{{.Path}}">Walk the hillside</a>
+    </div>
+  </div>
+</section>
+{{end}}
+
+{{define "world"}}
+<section class="plain-world" data-game="{{.Slug}}">
+  {{template "painting" (dict "img" .Cover "sizes" "100vw")}}
+  <h2><a href="{{.Path}}">{{.Title}}</a></h2>
+  <p>{{.Summary}}</p>
+</section>
+{{end}}

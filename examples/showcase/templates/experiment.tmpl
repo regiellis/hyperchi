@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>{{template "site-head" .}}</head>
+<body hc-data="site()" id="top">
+{{template "site-nav" .}}
+<main id="main" class="section-space detail">
+  <header class="detail-head">
+    <p class="crumb"><a href="/experiments">Experiments</a><span>{{.exp.Kind}}</span></p>
+    <h1 data-enter>{{.exp.Title}}</h1>
+    <p class="detail-lede" data-enter>{{.exp.Lede}}</p>
+  </header>
+  <noscript><p class="docs-note">The live part needs JavaScript. The notes and the code below do not.</p></noscript>
+  <section class="detail-demo" id="demo" aria-label="Live demo">
+    {{if eq .exp.Demo "demo-round-trip"}}{{template "demo-round-trip" .}}
+    {{else if eq .exp.Demo "demo-live-metrics"}}{{template "demo-live-metrics" .}}
+    {{else if eq .exp.Demo "demo-room"}}{{template "demo-room" .}}
+    {{else if eq .exp.Demo "demo-search"}}{{template "demo-search" .}}
+    {{else if eq .exp.Demo "demo-uploads"}}{{template "demo-uploads" .}}
+    {{else if eq .exp.Demo "demo-steps"}}{{template "demo-steps" .}}
+    {{else if eq .exp.Demo "demo-lens"}}{{template "demo-lens" .}}{{end}}
+    <p id="request-error" class="request-error" role="alert" hidden></p>
+  </section>
+  <div class="detail-body">
+    <section aria-labelledby="notes-title">
+      <h2 id="notes-title">How it works</h2>
+      {{range .exp.Notes}}<p>{{.}}</p>{{end}}
+      <a class="text-link" href="{{.exp.DocURL}}">Read about {{.exp.DocLabel}}</a>
+    </section>
+    <section aria-labelledby="code-title">
+      <h2 id="code-title">The Go behind it</h2>
+      {{range .exp.Code}}<figure class="source"><figcaption><span>{{.Caption}}</span><a href="https://github.com/regiellis/hyperchi/blob/main/examples/showcase/{{.File}}">{{.File}}</a></figcaption>{{.Block}}</figure>{{end}}
+    </section>
+  </div>
+  <a class="next-up" href="{{.next.URL}}"><span>Next experiment</span><b>{{.next.Title}}</b></a>
+  <p class="copy-status sr-only" aria-live="polite" hc-text="copyStatus"></p>
+</main>
+{{template "site-footer" .}}
+{{template "site-scripts" .}}
+{{if eq .exp.Slug "live-metrics"}}<script src="/hyperchi/js/hx-sse.js"></script>{{end}}
+{{if eq .exp.Slug "room"}}<script src="/hyperchi/js/hx-ws.js"></script>{{end}}
+</body>
+</html>

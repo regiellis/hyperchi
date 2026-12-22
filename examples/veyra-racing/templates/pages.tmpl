@@ -1,0 +1,110 @@
+{{/* Painted page title on the tarmac. */}}
+{{define "road-heading"}}<header class="road-heading"><h1 class="paint">{{.Title}}</h1><p>{{.Description}}</p></header>{{end}}
+
+{{define "jobs"}}{{template "head" .}}<main id="main" class="entry-list">
+{{template "road-heading" .}}
+<form class="filters" action="/jobs" hx-get="/jobs" hx-target="#job-results" hx-push-url="true" hx-trigger="submit, input delay:250ms" hx-sync="this:replace" aria-label="Filter open roles">
+  <div class="field"><label for="job-query">Job title or skill</label><input id="job-query" type="search" name="q" value="{{.Query}}"></div>
+  <div class="field"><label for="department">Department</label><select id="department" name="department"><option value="">All departments</option>{{range .Departments}}<option value="{{.Slug}}" {{if eq $.Department .Slug}}selected{{end}}>{{.Title}}</option>{{end}}</select></div>
+  <div class="field"><label for="location">Location</label><select id="location" name="location"><option value="">All locations</option>{{range .Locations}}<option {{if eq $.Location .}}selected{{end}}>{{.}}</option>{{end}}</select></div>
+  <div class="field"><label for="level">Level</label><select id="level" name="level"><option value="">All levels</option><option {{if eq .Level "Experienced"}}selected{{end}}>Experienced</option><option {{if eq .Level "Early careers"}}selected{{end}}>Early careers</option></select></div>
+  <div class="field"><label for="sort">Order</label><select id="sort" name="sort"><option value="featured">Entry list</option><option value="title" {{if eq .Sort "title"}}selected{{end}}>Title, A to Z</option></select></div>
+  <button class="button" type="submit">Show</button>
+  <p data-network-status class="field-error" role="status"></p>
+</form>
+<div id="job-results" aria-live="polite">{{template "job-results" .}}</div>
+{{template "alert" .}}</main>{{template "footer" .}}{{end}}
+
+{{define "job-results"}}<div class="results-heading"><p>{{.Total}} {{if eq .Total 1}}role{{else}}roles{{end}}{{if .Query}} for “{{.Query}}”{{end}}{{if .Department}}, {{range .Departments}}{{if eq $.Department .Slug}}{{.Title}}{{end}}{{end}}{{end}}{{with .Location}}, {{.}}{{end}}{{with .Level}}, {{.}}{{end}}{{if or .Query .Department .Location .Level}}. <a href="/jobs">Clear filters</a>{{end}}</p><p>Page {{.Page}} of {{.Pages}}</p></div>
+{{if .Jobs}}<ol class="entries" start="{{add .Offset 1}}">{{range $i, $job := .Jobs}}<li class="entry"><span class="entry-position" aria-hidden="true">{{add $.Offset (add $i 1)}}</span><h2><a href="/jobs/{{$job.Slug}}">{{$job.Title}}</a></h2><p class="entry-department">{{$job.DepartmentName}}</p><p class="entry-location">{{$job.Location}}</p><p class="entry-level">{{if eq $job.Type "Full-time"}}{{$job.Level}}{{else}}{{$job.Type}}{{end}}</p>{{template "save-button" $job}}</li>{{end}}</ol>
+{{else}}<div class="empty-box"><h2>No roles match these filters</h2><p>Try fewer filters or a broader word. You can also set a job alert for the department.</p><a class="button" href="/jobs">Show all roles</a></div>{{end}}
+{{if gt .Pages 1}}<nav class="pagination" aria-label="Job results pages">{{if .PreviousURL}}<a class="button secondary" href="{{.PreviousURL}}" hx-get="{{.PreviousURL}}" hx-target="#job-results" hx-push-url="true">Previous page</a>{{end}}{{if .NextURL}}<a class="button secondary" href="{{.NextURL}}" hx-get="{{.NextURL}}" hx-target="#job-results" hx-push-url="true">Next page</a>{{end}}</nav>{{end}}{{end}}
+
+{{define "job-detail"}}{{template "head" .}}<main id="main" class="document-page">
+<div class="document-photo">{{template "photo" (dict "Image" .Job.Image "Alt" .Job.Alt "Sizes" "100vw" "Eager" true)}}</div>
+<article class="sheet">
+  <header class="sheet-heading"><h1>{{.Job.Title}}</h1><p class="lead">{{.Job.Description}}</p>
+    <dl class="facts"><div><dt>Department</dt><dd><a href="/departments/{{.Job.Department}}">{{.Job.DepartmentName}}</a></dd></div><div><dt>Location</dt><dd>{{.Job.Location}}</dd></div><div><dt>Contract</dt><dd>{{.Job.Type}}</dd></div><div><dt>Reports to</dt><dd>{{.Job.ReportsTo}}</dd></div><div><dt>Level</dt><dd>{{.Job.Level}}</dd></div><div><dt>Reference</dt><dd>{{.Job.Code}}</dd></div></dl>
+    <div class="sheet-actions"><a class="button" href="/apply/{{.Job.Slug}}">Apply for this role</a><button class="button secondary" type="button" hc-cloak hc-on:click="toggleSaved('{{.Job.Slug}}')" hc-bind:aria-pressed="saved.includes('{{.Job.Slug}}')"><span hc-text="saved.includes('{{.Job.Slug}}') ? 'Remove from saved' : 'Save for later'">Save for later</span></button><p>Fictional role. The form records demo details only.</p></div>
+  </header>
+  <section class="clause"><h2>The job</h2><div>{{range .Job.Overview}}<p>{{.}}</p>{{end}}</div></section>
+  <section class="clause"><h2>What you will do</h2><ol class="numbered">{{range .Job.Responsibilities}}<li>{{.}}</li>{{end}}</ol></section>
+  <section class="clause"><h2>What you need</h2><ul>{{range .Job.Requirements}}<li>{{.}}</li>{{end}}</ul></section>
+  <section class="clause"><h2>Also useful</h2><div><p>None of these is required.</p><ul>{{range .Job.Desirable}}<li>{{.}}</li>{{end}}</ul></div></section>
+  <section class="clause"><h2>Where and when</h2><p>{{.Job.WorkingPattern}}</p></section>
+  <section class="clause"><h2>First 90 days</h2><p>{{.Job.First90Days}}</p></section>
+  <section class="clause"><h2>Support</h2><p>You get a structured induction, role-specific training and regular development conversations, and you can reach colleagues across the programme. Equipment and protective clothing are provided for assigned work. Travel, working hours, time off and the full reward package are discussed before any offer.</p></section>
+  <section class="clause"><h2>How we choose</h2><div><p>A recruiter reads your experience against the requirements above. Shortlisted applicants have an introductory conversation, then a discussion with the hiring team. Some roles add a technical conversation or a supervised practical exercise, and the format is explained in advance.</p><p>We welcome different routes into engineering and motorsport. Tell us about relevant experience even if your job title was different, and tell the recruitment team about any adjustments that would help you take part.</p></div></section>
+  <div class="sheet-actions sheet-close"><a class="button" href="/apply/{{.Job.Slug}}">Apply for this role</a><a href="/interview">Talk to a recruiter first</a><a href="/jobs">Back to all roles</a></div>
+</article>
+{{if .Related}}<section class="front-rows related"><h2 class="paint">Also in {{.Job.DepartmentName}}</h2><ul class="grid">{{range .Related}}<li class="slot">{{template "slot" .}}</li>{{end}}</ul></section>{{end}}</main>{{template "footer" .}}{{end}}
+
+{{define "saved"}}{{template "head" .}}<main id="main" class="entry-list">
+{{template "road-heading" .}}
+<noscript><div class="empty-box"><h2>Saving needs JavaScript</h2><p>Saved roles use your browser’s local storage. <a href="/jobs">Browse all roles</a> instead.</p></div></noscript>
+<div class="empty-box" hc-cloak hc-show="saved.length === 0"><h2>Nothing saved yet</h2><p>Press Save on any role and it will be listed here, in this browser.</p><a class="button" href="/jobs">See the open roles</a></div>
+<ul class="entries">{{range .Jobs}}<li class="entry" hc-cloak hc-show="saved.includes('{{.Slug}}')"><span class="entry-position" aria-hidden="true"></span><h2><a href="/jobs/{{.Slug}}">{{.Title}}</a></h2><p class="entry-department">{{.DepartmentName}}</p><p class="entry-location">{{.Location}}</p><p class="entry-level">{{if eq .Type "Full-time"}}{{.Level}}{{else}}{{.Type}}{{end}}</p>{{template "save-button" .}}</li>{{end}}</ul>
+<div class="pagination"><button class="button secondary" hc-cloak hc-show="saved.length > 0" hc-on:click="saved=[]" type="button">Clear saved roles</button></div>
+{{template "alert" .}}</main>{{template "footer" .}}{{end}}
+
+{{define "departments"}}{{template "head" .}}<main id="main">
+{{template "road-heading" .}}
+<div class="bands">{{range .Departments}}<section class="band">{{template "photo" (dict "Image" .Image "Alt" .Alt "Sizes" "100vw")}}<div class="band-copy"><h2><a href="/departments/{{.Slug}}">{{.Title}}</a></h2><p>{{.Description}}</p><ul>{{range .Jobs}}<li><a href="/jobs/{{.Slug}}">{{.Title}}</a></li>{{end}}</ul></div></section>{{end}}</div>
+{{template "track" .}}{{template "alert" .}}</main>{{template "footer" .}}{{end}}
+
+{{define "department"}}{{template "head" .}}<main id="main">
+<header class="photo-heading">{{template "photo" (dict "Image" .Department.Image "Alt" .Department.Alt "Sizes" "100vw" "Eager" true)}}<div><h1 class="paint">{{.Title}}</h1><p>{{.Description}}</p></div></header>
+<section class="front-rows"><h2 class="sr-only">Open roles in {{.Title}}</h2><ul class="grid">{{range .Department.Jobs}}<li class="slot">{{template "slot" .}}</li>{{end}}</ul></section>
+{{template "alert" .}}</main>{{template "footer" .}}{{end}}
+
+{{define "information"}}{{template "head" .}}<main id="main" class="document-page{{if not .Image}} no-photo{{end}}">
+{{if .Image}}<div class="document-photo">{{template "photo" (dict "Image" .Image "Alt" .Alt "Sizes" "100vw" "Eager" true)}}</div>{{end}}
+<article class="sheet">
+  <header class="sheet-heading"><h1>{{.Title}}</h1><p class="lead">{{.Description}}</p></header>
+  {{if .Facts}}<dl class="register">{{range .Facts}}<div><dt>{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</dt><dd>{{.Text}}</dd></div>{{end}}</dl>{{end}}
+  <div class="prose">{{range .Body}}<p>{{.}}</p>{{end}}</div>
+  <div class="sheet-actions sheet-close">{{if eq .Slug "early-careers"}}<a class="button" href="/jobs?level=Early+careers">See early-career roles</a>{{else if eq .Slug "privacy"}}<a href="/terms">How this demo is built</a>{{else}}<a class="button" href="/jobs">See the open roles</a>{{end}}</div>
+</article>
+{{template "alert" .}}</main>{{template "footer" .}}{{end}}
+
+{{define "faq"}}{{template "head" .}}<main id="main" class="document-page no-photo"><article class="sheet">
+<header class="sheet-heading"><h1>{{.Title}}</h1><p class="lead">{{.Description}}</p></header>
+<dl class="questions">{{range .Questions}}<div><dt>{{.Title}}</dt><dd>{{.Answer}}</dd></div>{{end}}</dl>
+<div class="sheet-actions sheet-close"><a class="button" href="/contact">Ask something else</a><a href="/jobs">See the open roles</a></div>
+</article></main>{{template "footer" .}}{{end}}
+
+{{define "journal"}}{{template "head" .}}<main id="main" class="journal">
+{{template "road-heading" .}}
+<form class="filters" action="/journal" hx-get="/journal" hx-target="#journal-results" hx-push-url="true" hx-trigger="change, submit" aria-label="Filter stories"><div class="field"><label for="story-category">Department</label><select id="story-category" name="tag"><option value="">All stories</option>{{range .Departments}}<option value="{{.Slug}}" {{if eq $.Tag .Slug}}selected{{end}}>{{.Title}}</option>{{end}}<option value="early-careers" {{if eq .Tag "early-careers"}}selected{{end}}>Early careers</option></select></div><button class="button">Show</button><p data-network-status class="field-error" role="status"></p></form>
+<div id="journal-results" aria-live="polite">{{template "journal-results" .}}</div>
+{{template "alert" .}}</main>{{template "footer" .}}{{end}}
+
+{{define "article"}}{{template "head" .}}<main id="main" class="document-page">
+<div class="document-photo">{{template "photo" (dict "Image" .Article.Metadata.image "Alt" .Article.Metadata.alt "Sizes" "100vw" "Eager" true)}}</div>
+<article class="sheet">
+  <header class="sheet-heading"><h1>{{.Title}}</h1><p class="lead">{{.Description}}</p><dl class="facts"><div><dt>Department</dt><dd>{{.Article.Metadata.category}}</dd></div><div><dt>Written by</dt><dd>{{.Article.Metadata.author}}</dd></div><div><dt>Date</dt><dd>{{.Date}}</dd></div></dl></header>
+  <div class="prose story">{{.Article.HTML}}</div>
+  <div class="sheet-actions sheet-close"><a href="/journal">All stories</a><a href="/jobs">See the open roles</a></div>
+</article>
+{{template "alert" .}}</main>{{template "footer" .}}{{end}}
+
+{{define "search"}}{{template "head" .}}<main id="main" class="search-page">
+{{template "road-heading" .}}
+<form class="filters" action="/search" hx-get="/search" hx-target="#search-results" hx-push-url="true" hx-trigger="submit, input delay:300ms" hx-sync="this:replace"><div class="field"><label for="search-query">Job title, skill or story</label><input id="search-query" name="q" type="search" value="{{.Query}}" maxlength="200"></div><button class="button">Search</button><p data-network-status class="field-error" role="status"></p></form>
+<div id="search-results" class="search-results" aria-live="polite">{{template "search-results" .}}</div></main>{{template "footer" .}}{{end}}
+
+{{define "search-results"}}{{if .Query}}{{if .Results}}<p class="search-count">{{.Count}} {{if eq .Count 1}}result{{else}}results{{end}} for “{{.Query}}”</p><ul>{{range .Results}}<li><a href="{{.URL}}">{{.Title}}</a><p>{{.Section}}. {{.Description}}</p></li>{{end}}</ul>{{else}}<p class="search-count">No matches for “{{.Query}}”</p><p>Try a job title, a department or a shorter word.</p>{{end}}{{else}}<p>Try “engineering”, “mechanic” or “graduate”.</p>{{end}}{{end}}
+
+{{define "track-page"}}{{template "head" .}}<main id="main" class="track-page"><h1 class="sr-only">{{.Title}}</h1>{{template "track" .}}{{template "alert" .}}</main>{{template "footer" .}}{{end}}
+
+{{define "system"}}{{template "head" .}}<main id="main" class="document-page no-photo"><article class="sheet">
+<header class="sheet-heading"><h1>{{.Title}}</h1><p class="lead">{{.Description}}</p></header>
+<section class="clause"><h2>What runs here</h2><p>Server-rendered pages, filtered vacancies, Markdown stories, HTML fragments, CSRF-protected forms and JSON APIs, all from one Go program. Saved roles use HyperChi’s reactive directives and browser persistence. Three.js draws the circuit.</p></section>
+<section class="clause"><h2>Try the flows</h2><ul><li><a href="/jobs">Filter and page through vacancies</a></li><li><a href="/apply/senior-aerodynamics-engineer">Apply for a role, then repeat it to see the duplicate refused</a></li><li><a href="/interview">Reserve a mock recruiter conversation</a></li><li><a href="/alerts">Set a job alert</a></li></ul></section>
+<section class="clause"><h2>Read the JSON</h2><ul><li><a href="/api/jobs"><code>GET /api/jobs</code></a></li><li><a href="/api/search?q=simulation"><code>GET /api/search?q=simulation</code></a></li><li><a href="/api/journal"><code>GET /api/journal</code></a></li><li><a href="/api/availability"><code>GET /api/availability</code></a></li></ul></section>
+<section class="clause"><h2>Break the service</h2><div><p>This sends fictional details with an explicit “unavailable” scenario. The server answers 503 and returns the form with every value still in it.</p>
+<form action="/contact" method="post" hx-post="/contact" hx-target="#service-demo"><input type="hidden" name="csrf_token" value="{{.csrfToken}}"><input type="hidden" name="firstName" value="Demo"><input type="hidden" name="lastName" value="Applicant"><input type="hidden" name="email" value="demo@example.com"><input type="hidden" name="area" value="engineering"><input type="hidden" name="message" value="I would like to discuss an engineering opportunity."><input type="hidden" name="consent" value="yes"><input type="hidden" name="scenario" value="unavailable"><button class="button">Show the 503 state</button></form><div id="service-demo" aria-live="polite"></div></div></section>
+<p class="sheet-note">Records live in process memory and reset on restart. No email, real vacancy or real interview is created.</p>
+</article></main>{{template "footer" .}}{{end}}
+
+{{define "missing"}}{{template "head" .}}<main id="main" class="missing"><picture class="hero-ground"><source media="(max-aspect-ratio: 9/10)" srcset="{{asset "/static/images/veyra-hero-grid-tall.webp"}}" width="900" height="1612"><img src="{{asset "/static/images/veyra-hero-grid.webp"}}" alt="An empty painted grid box on dark tarmac" width="2240" height="1250"></picture><div class="hero-copy"><h1 class="paint"><span>This grid</span> <span>box is</span> <span>empty</span></h1><div class="hero-start"><p>{{.Description}}</p><a class="button" href="/jobs">See the open roles</a></div></div></main>{{template "footer" .}}{{end}}

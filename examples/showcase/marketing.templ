@@ -1,0 +1,160 @@
+package main
+
+templ fieldPiece(name, width, height string) {
+	<img class={ "piece piece-" + name } src={ "/static/img/examples/field/" + name + ".webp" } width={ width } height={ height } alt=""/>
+}
+
+// estimateCard is the fragment htmx swaps in. The pieces beside the numbers
+// change with the scope, so the server decides the picture too.
+templ estimateCard(e studioEstimate) {
+	<div class="estimate-result">
+		<div class="estimate-stage" aria-hidden="true">
+			if e.Scope != "Brand identity" {
+				@fieldPiece("window", "683", "900")
+				@fieldPiece("stairs", "760", "787")
+			}
+			if e.Scope != "Launch website" {
+				@fieldPiece("arch", "760", "816")
+				@fieldPiece("ball", "679", "900")
+			}
+		</div>
+		<div class="estimate-text">
+			<p class="price">{ e.Price }</p>
+			<p class="scope">{ e.Scope }, { e.Timeline }</p>
+			<p>{ e.Includes }</p>
+			<p class="small">An example budget from an invented studio.</p>
+		</div>
+	</div>
+}
+
+templ studioPage(e studioEstimate) {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+			<title>Form & Field | A clearer point of view</title>
+			<meta name="htmx-config" content='{"defaultTimeout":10000}'/>
+			<meta name="description" content="An invented design studio, built with HyperChi and templ. Try the live project estimate and read its source."/>
+			<meta name="theme-color" content="#f2b8c6"/>
+			<link rel="icon" href="/static/img/examples/field/favicon.svg" type="image/svg+xml"/>
+			<link rel="preload" href="/static/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin/>
+			<link rel="stylesheet" href="/static/css/examples/form-and-field.css"/>
+			<script defer src="/static/js/htmx.min.js"></script>
+			<script defer src="/static/js/marketing.js"></script>
+		</head>
+		<body id="top">
+			<a class="skip" href="#main">Skip to content</a>
+			<main id="main">
+				<section class="hero" aria-labelledby="hero-title">
+					<header class="masthead">
+						<a class="wordmark" href="#top">Form&thinsp;&&thinsp;Field</a>
+						<nav aria-label="Main">
+							<a href="#work">Work</a>
+							<a href="#approach">Approach</a>
+							<a href="#estimate">Plan a project</a>
+						</nav>
+					</header>
+					<h1 id="hero-title">A clearer <span>point of view.</span></h1>
+					<div class="stage" aria-hidden="true">
+						@fieldPiece("stairs", "760", "787")
+						@fieldPiece("ball", "679", "900")
+						@fieldPiece("arch", "760", "816")
+						@fieldPiece("chair", "491", "900")
+						@fieldPiece("pot", "329", "900")
+					</div>
+					<div class="floor">
+						<p>We help thoughtful businesses say what they do, so people understand it, remember it, and come back.</p>
+						<a class="button" href="#work">See the work</a>
+					</div>
+				</section>
+				<section class="approach" id="approach">
+					<h2>What makes you worth choosing?</h2>
+					<div class="approach-copy">
+						<p>That is the first thing we ask. Before the logo, before the website, before a single line of code: a point of view.</p>
+						<p>We help small teams find theirs. Then we make it something you can hold: an identity, a website, and the everyday details that keep a brand together.</p>
+					</div>
+				</section>
+				<div id="work">
+					<section class="assembly" aria-labelledby="assembly-title">
+						<div class="assembly-photo"><img src="/static/img/examples/field/assembly.webp" width="1536" height="1024" alt="A wooden stool with a freshly painted red seat on a workshop bench, beside a tin of red paint and curls of wood shavings" loading="lazy"/></div>
+						<div class="assembly-title">
+							<h2 id="assembly-title">Everyday Assembly</h2>
+							<p>A furniture workshop that believes better objects belong in everyday life. The name became the system: every sign, label, and price tag is put together from the same few parts.</p>
+							<a href="#services">See what goes into an identity</a>
+						</div>
+						<div class="assembly-row" aria-hidden="true">
+							for range 5 {
+								@fieldPiece("stool", "557", "900")
+							}
+						</div>
+						<img class="assembly-stack" src="/static/img/examples/field/assembly-set.webp" width="1024" height="1536" alt="A tall, leaning stack of identical metal stools in red, pink, and green against a red wall" loading="lazy"/>
+					</section>
+					<section class="room" aria-labelledby="room-title">
+						<div class="room-photo"><img src="/static/img/examples/field/room.webp" width="1536" height="1024" alt="A quiet room with a blue armchair, a tall potted plant, and a window with a yellow frame" loading="lazy"/></div>
+						<div class="room-text">
+							<h2 id="room-title">Room to grow</h2>
+							<p>An independent practice with a bigger story to tell. The website opens like its front door: one clear way in, and a good deal of quiet around it.</p>
+							<a href="#estimate">Price a website project</a>
+						</div>
+						<img class="room-door" src="/static/img/examples/field/room-detail.webp" width="1024" height="1536" alt="A blue front door standing open in a white wall, with a tall potted plant beside the step" loading="lazy"/>
+					</section>
+				</div>
+				<section class="services" id="services">
+					<h2>One practice, three jobs</h2>
+					<ul>
+						<li><h3>Story</h3><p>Research, positioning, and messaging. A shared direction your team can use.</p></li>
+						<li><h3>Identity</h3><p>Art direction, type, and a visual system. Enough structure to stay consistent, enough freedom to grow.</p></li>
+						<li><h3>Website</h3><p>Fast, accessible, and clear about its job. Designed and built as one process.</p></li>
+					</ul>
+				</section>
+				<section class="steps">
+					<h2>Three steps up</h2>
+					<ol>
+						<li><h3>Listen closely</h3><p>We meet the people behind the business and work out what the next chapter needs.</p></li>
+						<li><h3>Make it real</h3><p>We take one direction into real applications, so you decide by looking at the thing itself.</p></li>
+						<li><h3>Leave you ready</h3><p>You get the files, the website, and the guidance to run it without us.</p></li>
+					</ol>
+				</section>
+				<section class="estimate" id="estimate">
+					<div class="estimate-form">
+						<h2>Start with a clear scope</h2>
+						<form method="get" action="/examples/templ#estimate" hx-get="/examples/templ/estimate" hx-target="#estimate-result" hx-indicator="#estimate-loading">
+							<label for="scope">What are you working on?</label>
+							<select id="scope" name="scope">
+								<option value="launch" selected?={ e.Scope == "Launch website" }>Launch website</option>
+								<option value="identity" selected?={ e.Scope == "Brand identity" }>Brand identity</option>
+								<option value="complete" selected?={ e.Scope == "The complete picture" }>The complete picture</option>
+							</select>
+							<button class="button" type="submit">Calculate estimate</button>
+							<span id="estimate-loading" class="htmx-indicator" role="status">Calculating…</span>
+						</form>
+						<p class="request-error" role="alert" hidden>We could not load the estimate. Please try again.</p>
+					</div>
+					<div id="estimate-result" aria-live="polite">
+						@estimateCard(e)
+					</div>
+				</section>
+				<section class="answers">
+					<h2>Good to know</h2>
+					<div>
+						<details><summary>Who is this studio for?</summary><p>Independent businesses, small teams, and people launching something they have thought about for a while. The studio itself is invented.</p></details>
+						<details><summary>Can we start with just the website?</summary><p>Yes. The launch scope assumes you already have an identity and a clear idea of your content.</p></details>
+						<details><summary>Does this form send an enquiry?</summary><p>No. It calculates a sample estimate on the server. Nothing is saved, sent, or booked.</p></details>
+					</div>
+				</section>
+			</main>
+			<footer>
+				<p class="wordmark" aria-hidden="true">Form&thinsp;&&thinsp;Field</p>
+				<div>
+					<p>An invented studio and a working HyperChi example, rendered with templ and updated with htmx.</p>
+					<nav aria-label="About this example">
+						<a href="/docs/templ">How this page works</a>
+						<a href="/showcase">Back to HyperChi</a>
+						<a href="#top">Back to top</a>
+					</nav>
+				</div>
+			</footer>
+		</body>
+	</html>
+}

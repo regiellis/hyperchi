@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img"><title>Driftlamp</title>
+<style>@font-face{font-family:"Grenze Gotisch";src:url(../static/fonts/grenze-gotisch-latin-wght-normal.woff2) format("woff2");font-weight:100 900}text{font-family:"Grenze Gotisch",serif;font-weight:560}</style>
+<defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.35" stop-color="#0a0f18" stop-opacity="0"/><stop offset="1" stop-color="#0a0f18" stop-opacity=".9"/></linearGradient></defs>
+<image href="../static/img/scenes/studio-room.webp" x="0" y="-28" width="1200" height="686" preserveAspectRatio="xMidYMid slice"/>
+<rect width="1200" height="630" fill="url(#shade)"/>
+<text x="56" y="520" font-size="190" fill="#f3e6c8">Driftlamp</text><text x="62" y="584" font-size="44" fill="#f4b04a">Small, careful games about keeping things running</text>
+</svg>

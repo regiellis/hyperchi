@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>{{template "site-head" .}}</head>
+<body hc-data="site()" id="top">
+  {{template "site-nav" .}}
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title" data-pointer>
+      <div class="hero-copy">
+        <p class="eyebrow" data-enter>A full-stack htmx framework for Go</p>
+        <h1 id="hero-title" data-enter>Stay close<br>to the <em>web.</em></h1>
+        <p class="hero-description" data-enter>Write your pages in Go and HTML. HyperChi brings the routing, templates, live updates, sessions, and SQLite in one module, and your app ships as one binary.</p>
+        <div class="hero-actions" data-enter><a class="btn btn-primary" href="/docs">Start building <span aria-hidden="true">↗</span></a><a class="text-link" href="/experiments">Try the experiments</a></div>
+      </div>
+      <div class="hero-art">
+        <div class="sculpture" id="sculpture" role="img" aria-label="A glowing disk of gas bends around a black hole against a field of stars" data-scene="horizon" data-framing="hero" data-filterable data-filter="none" data-cell="8">
+          <picture>
+            <source media="(max-width: 767px)" srcset="{{asset "/static/img/horizon-mobile.webp"}}">
+            <img class="sculpture-poster" src="{{asset "/static/img/horizon.webp"}}" alt="" width="1440" height="1440" fetchpriority="high">
+          </picture>
+        </div>
+      </div>
+      <div class="art-controls">
+        <div class="filter-picker" role="group" aria-label="Picture filter">
+          {{range .filters}}<button hc-on:click="setFilter('{{.Name}}')" hc-bind:aria-pressed="filter === '{{.Name}}'" aria-pressed="false">{{.Label}}</button>{{end}}
+        </div>
+        {{template "motion-control"}}
+      </div>
+    </section>
+
+    <section id="playground" class="trip section-space" aria-labelledby="playground-title">
+      <div class="section-split">
+        <h2 id="playground-title" data-reveal>The browser asks.<br>Go answers in <span class="accent">HTML.</span></h2>
+        <p>There is no client router, and no JSON layer to keep in step with your templates. A button makes a request, a Go handler returns markup, and htmx puts it on the page.</p>
+      </div>
+      {{template "flow-stage"}}
+      {{template "metrics-live"}}
+      <div id="flow" class="request-workbench">
+        <div class="workbench-code"><div class="pane-heading"><span>The handler</span><span>Go</span></div>{{.handler}}</div>
+        <div class="workbench-result">{{template "echo-stage"}}</div>
+      </div>
+      <p id="request-error" class="request-error" role="alert" hidden></p>
+    </section>
+
+    <section id="experiments" class="lab section-space" aria-labelledby="experiments-title">
+      <div class="section-split">
+        <h2 id="experiments-title" data-reveal>Try it before you install it.</h2>
+        <p>Each experiment is a working page on this server, printed next to the Go that runs it. <a href="/experiments">See all {{len .experiments}}</a>.</p>
+      </div>
+      <div class="lab-grid">
+        {{range .experiments}}{{if eq .Slug "lens"}}
+        <a class="lab-feature" href="{{.URL}}" id="{{.Anchor}}">
+          <img src="{{asset "/static/img/heads/lens.webp"}}" alt="The black hole drawn in terminal characters" width="1200" height="1200" loading="lazy" decoding="async">
+          <span class="lab-feature-copy"><span class="row-kind">{{.Kind}}</span><span class="row-title">{{.Title}}</span><span class="row-text">{{.Summary}}</span></span>
+        </a>
+        {{end}}{{end}}
+        <ul class="lab-list" role="list">
+          {{range .experiments}}{{if ne .Slug "lens"}}
+          <li><a href="{{.URL}}"{{if and (ne .Anchor "flow") (ne .Anchor "proof")}} id="{{.Anchor}}"{{end}}><span class="row-kind">{{.Kind}}</span><span class="row-title">{{.Title}}</span><span class="row-text">{{.Summary}}</span></a></li>
+          {{end}}{{end}}
+        </ul>
+      </div>
+    </section>
+
+    <section id="built" class="showing section-space" aria-labelledby="showcase-title">
+      <div class="section-split">
+        <h2 id="showcase-title" data-reveal>Built with it.</h2>
+        <p>Studios, games, and devlogs run on HyperChi in production, and so does this site. The apps are in the repository for you to read and run. <a href="/showcase">Open the showcase</a>.</p>
+      </div>
+      <div class="showcase-reel">
+        <div class="showcase-stage" data-scene="gallery"><img src="{{asset .stage.Image}}" alt="" width="1200" height="750" loading="lazy" decoding="async"></div>
+        <div class="showcase-rows">
+          <h3>In production</h3>
+          {{range $i, $s := .sites}}{{template "showcase-row" (dict "site" $s "first" (eq $i 0))}}{{end}}
+          <h3>In the repository</h3>
+          {{range .apps}}{{template "showcase-row" (dict "site" . "first" false)}}{{end}}
+        </div>
+      </div>
+    </section>
+
+    <section id="tools" class="kit section-space" aria-labelledby="tools-title">
+      <div class="section-split">
+        <h2 id="tools-title" data-reveal>Tools for the work around the code.</h2>
+        <p>Start a project, design it on a canvas, and catch what production would block. They install apart from the framework, so your app never carries them.</p>
+      </div>
+      {{range .tools}}{{if .Image}}<a class="kit-picture" href="{{.URL}}" aria-label="{{.Name}}"><img src="{{asset .Image}}" alt="{{.Alt}}" width="1600" height="1000" loading="lazy" decoding="async"></a>{{end}}{{end}}
+      <ul class="kit-list" role="list">
+        {{range .tools}}<li><a href="{{.URL}}"><code>{{.Command}}</code><span class="row-title">{{.Name}}</span><span class="row-text">{{.Summary}}</span></a></li>{{end}}
+      </ul>
+    </section>
+
+    <section id="matrix" class="capabilities section-space" aria-labelledby="capabilities-title">
+      <div><h2 id="capabilities-title" data-reveal>What is in the module.</h2><p>Take the parts you need. Each one is documented with code that compiles against the current release.</p></div>
+      <div class="capability-links">
+        <a href="/docs/routing"><span>Routes and responses</span><span>chi and htmx 4</span></a>
+        <a href="/docs/templates"><span>Templates</span><span>html/template, 225 filters</span></a>
+        <a href="/docs/realtime"><span>Live connections</span><span>SSE and WebSockets</span></a>
+        <a href="/docs/forms"><span>Forms and validation</span><span>one struct, field errors</span></a>
+        <a href="/docs/data"><span>Data</span><span>SQLite, no C compiler</span></a>
+        <a href="/docs/directives"><span>Local state</span><span>hc-* attributes</span></a>
+      </div>
+    </section>
+
+    <section id="handout" class="start-section section-space">
+      <h2 data-reveal>Start with<br><span class="accent">one page.</span></h2>
+      <div class="start-bottom"><a class="btn btn-primary" href="/docs">Read the first guide <span aria-hidden="true">↗</span></a><div class="install-command"><code>go get github.com/regiellis/hyperchi</code><button hc-on:click="copyInstall()" hc-text="copyLabel" aria-label="Copy install command">Copy</button></div></div>
+      <p class="start-note">You need Go 1.26 or newer. No Node, no C compiler.</p>
+      <p class="copy-status sr-only" aria-live="polite" hc-text="copyStatus"></p>
+    </section>
+  </main>
+  {{template "site-footer" .}}
+  {{template "site-scripts" .}}
+  <script src="/hyperchi/js/hx-sse.js"></script>
+</body>
+</html>
