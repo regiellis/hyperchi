@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img"><title>Drystone</title>
+<style>@font-face{font-family:"Grenze Gotisch";src:url(../static/fonts/grenze-gotisch-latin-wght-normal.woff2) format("woff2");font-weight:100 900}text{font-family:"Grenze Gotisch",serif;font-weight:560}</style>
+<defs><linearGradient id="shade"><stop offset="0" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<image href="../static/img/games/drystone/key-art.webp" x="0" y="-10" width="1200" height="686" preserveAspectRatio="xMidYMid slice"/>
+<rect width="1200" height="630" fill="url(#shade)"/>
+<text x="48" y="170" font-size="190" fill="#18230f">Drystone</text><text x="56" y="218" font-size="38" fill="#18230f">Driftlamp</text>
+</svg>

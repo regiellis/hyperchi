@@ -1,0 +1,25 @@
+{{define "layout-base"}}<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{get . "title" | default "HyperChi"}}</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="{{asset "/static/css/app.css"}}">
+    {{if .development}}
+    <script type="module" src="{{.vite_dev_server}}/@vite/client"></script>
+    <script type="module" src="{{.vite_dev_server}}/src/main.js"></script>
+    {{else}}
+    <script type="module" src="/dist/assets/main.js"></script>
+    {{end}}
+    <script defer src="/static/js/hyperchi-view-transitions.js"></script>
+</head>
+<body hx-boost:inherited="true"{{with .csrfToken}} hx-headers:inherited='{"X-CSRF-Token":"{{.}}"}'{{end}}>
+    <header class="site-header"><nav class="wrap site-header-inner" aria-label="Main">
+        <a class="brand" href="/">HyperChi</a>
+        <a href="/docs/htmx">HTMX</a>
+        <button type="button" id="theme-toggle" aria-pressed="false">Dark theme</button>
+    </nav></header>
+    <main>{{.content}}</main>
+</body>
+</html>{{end}}

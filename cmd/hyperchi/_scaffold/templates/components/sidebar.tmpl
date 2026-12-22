@@ -1,0 +1,16 @@
+{{define "sidebar"}}
+<aside class="sidebar">
+    <div class="sidebar-heading">Documentation</div>
+    <nav>
+        <a href="/docs/directives" class="sidebar-link" {{if eq .current "directives"}}aria-current="page"{{end}}>Directives</a>
+        <a href="/docs/htmx" class="sidebar-link" {{if eq .current "htmx"}}aria-current="page"{{end}}>HTMX</a>
+        <a href="/docs/view-transitions" class="sidebar-link" {{if eq .current "view-transitions"}}aria-current="page"{{end}}>View Transitions</a>
+        <a href="/docs/deploy" class="sidebar-link" {{if eq .current "deploy"}}aria-current="page"{{end}}>Deploy</a>
+    </nav>
+    <div class="sidebar-heading">Reference</div>
+    <nav>
+        <a href="https://four.htmx.org" target="_blank" rel="noopener" class="sidebar-link">htmx 4 docs ↗</a>
+        <a href="https://github.com/regiellis/hyperchi" target="_blank" rel="noopener" class="sidebar-link">HyperChi repo ↗</a>
+    </nav>
+</aside>
+{{end}}

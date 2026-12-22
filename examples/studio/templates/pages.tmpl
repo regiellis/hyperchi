@@ -1,0 +1,151 @@
+{{define "page"}}{{with .page}}
+<article class="page">
+  <header class="page-head">
+    <h1>{{.Title}}</h1>
+    <p class="lede">{{.Description}}</p>
+  </header>
+  <div class="prose">{{.Body}}</div>
+</article>
+{{end}}{{end}}
+
+{{define "about"}}{{with .page}}
+<article class="about">
+  <img class="banner" src="{{asset "/static/img/scenes/studio-room.webp"}}" srcset="{{asset "/static/img/scenes/studio-room-900.webp"}} 900w, {{asset "/static/img/scenes/studio-room.webp"}} 1792w" sizes="max(100vw, 60rem)" alt="The studio at night: a lantern on the windowsill lights ship sketches on the wall and desk, and boats wait in the rain outside" width="1792" height="1024" fetchpriority="high">
+  <header class="page-head">
+    <h1>{{.Title}}</h1>
+    <p class="lede">{{.Description}}</p>
+  </header>
+  <div class="prose">{{.Body}}</div>
+</article>
+{{end}}{{end}}
+
+{{define "press"}}{{with .page}}
+<article class="press">
+  <header class="page-head">
+    <h1>{{.Title}}</h1>
+    <p class="lede">{{.Description}}</p>
+  </header>
+  <div class="press-studio">
+    <div class="prose">{{.Body}}</div>
+    <aside class="facts" aria-labelledby="studio-facts">
+      <h2 id="studio-facts">Studio facts</h2>
+      <dl>
+        {{- range .Facts}}
+        <div><dt>{{.Label}}</dt><dd>{{.Value}}</dd></div>
+        {{- end}}
+      </dl>
+    </aside>
+    <ul class="logos" aria-label="Logo files">
+      <li><img src="{{asset "/static/img/logo.svg"}}" alt="" width="656" height="144"><a class="text-link" href="{{asset "/static/img/logo.svg"}}" download="driftlamp-logo.svg">Lantern mark and wordmark, SVG</a></li>
+      <li><img src="{{asset "/static/img/favicon.svg"}}" alt="" width="96" height="96"><a class="text-link" href="{{asset "/static/img/favicon.svg"}}" download="driftlamp-icon.svg">Lantern icon, SVG</a></li>
+    </ul>
+  </div>
+  {{- range $.games}}
+  <section class="press-game" id="{{.Slug}}" data-game="{{.Slug}}" aria-labelledby="press-{{.Slug}}">
+    <h2 id="press-{{.Slug}}">{{.Title}}</h2>
+    <div class="press-words">
+      <p class="press-line">{{.Tagline}}</p>
+      <p>{{.Summary}}</p>
+    </div>
+    <dl class="facts">
+      {{- range .Facts}}
+      <div><dt>{{.Label}}</dt><dd>{{.Value}}</dd></div>
+      {{- end}}
+    </dl>
+    <ul class="downloads">
+      <li>{{template "painting" (dict "img" .Cover "sizes" "(min-width: 60rem) 55vw, 100vw" "plain" true)}}<a class="text-link" href="{{asset .Cover.Src}}" download="{{.Slug}}-key-art.webp">Key art, WebP</a></li>
+      {{- range $i, $scene := .Screens}}
+      <li>{{template "painting" (dict "img" $scene "sizes" "(min-width: 60rem) 40vw, 100vw" "plain" true)}}<a class="text-link" href="{{asset $scene.Src}}" download>Painted scene {{add $i 1}}, WebP</a></li>
+      {{- end}}
+    </ul>
+  </section>
+  {{- end}}
+</article>
+{{end}}{{end}}
+
+{{define "careers"}}
+<div class="careers">
+  <img class="banner banner-quay" src="{{asset "/static/img/games/lamplit-crossing/dock.webp"}}" srcset="{{asset "/static/img/games/lamplit-crossing/dock-900.webp"}} 900w, {{asset "/static/img/games/lamplit-crossing/dock.webp"}} 1792w" sizes="max(100vw, 60rem)" alt="A passenger with a suitcase waits on the quay at dusk beside a loaded boat" width="1792" height="1024" fetchpriority="high">
+  <header class="page-head">
+    <h1>Work with us</h1>
+    <p class="lede">We hire a few people at a time, remotely, on clear terms with the pay agreed up front. Every role is credited in the game.</p>
+  </header>
+  {{- if .roles}}
+  <ul class="roles">
+    {{- range .roles}}
+    <li>
+      <article>
+        <h2><a href="{{.Path}}">{{.Title}}</a></h2>
+        <p>{{.Summary}}</p>
+        <p class="role-meta">{{.Kind}}. {{.Location}}.</p>
+      </article>
+    </li>
+    {{- end}}
+  </ul>
+  {{- else}}
+  <p class="empty">No open roles right now. New ones appear here and in the devlog.</p>
+  {{- end}}
+</div>
+{{end}}
+
+{{define "role"}}{{with .role}}
+<article class="page">
+  <header class="page-head">
+    <h1>{{.Title}}</h1>
+    <p class="lede">{{.Summary}}</p>
+  </header>
+  <aside class="facts" aria-label="Role details">
+    <dl>
+      <div><dt>Terms</dt><dd>{{.Kind}}</dd></div>
+      <div><dt>Location</dt><dd>{{.Location}}</dd></div>
+      <div><dt>Posted</dt><dd><time datetime="{{.Posted.Format "2006-01-02"}}">{{.Posted.Format "2 January 2006"}}</time></dd></div>
+    </dl>
+    <p><a class="text-link" href="/careers">All open roles</a></p>
+  </aside>
+  <div class="prose">{{.Body}}</div>
+</article>
+{{end}}{{end}}
+
+{{define "newsletter"}}
+<section class="signup-band signup-page" aria-labelledby="newsletter-heading">
+  <div class="hung-lantern"><img src="{{asset "/static/img/lantern.webp"}}" alt="" width="420" height="930"></div>
+  <div>
+    <h1 id="newsletter-heading">Hear when the ferry sails</h1>
+    <p>Each devlog post as it goes up, or one email on the day <em>The Lamplit Crossing</em> enters Early Access. You choose.</p>
+    {{template "newsletter-form" .}}
+  </div>
+</section>
+{{end}}
+
+{{define "newsletter-thanks"}}
+<section class="signup-band signup-page">
+  <div class="hung-lantern"><img src="{{asset "/static/img/lantern.webp"}}" alt="" width="420" height="930"></div>
+  <div>
+    <h1>You are on the list</h1>
+    <p>Thank you. This is an example site, so no confirmation email was sent and none will be: your address sits in the site's database and nothing else happens.</p>
+    <p><a class="button" href="/devlog">Read the devlog</a></p>
+  </div>
+</section>
+{{end}}
+
+{{/* error renders two ways: inside the layout as a page (OnError sets
+     "full"), and alone as the htmx fragment DefaultError sends. */}}
+{{define "error"}}
+{{- if .full}}
+<section class="scene lost" data-lamp aria-labelledby="error-title">
+  <img class="scene-painting" src="{{asset "/static/img/games/lamplit-crossing/open-water.webp"}}" srcset="{{asset "/static/img/games/lamplit-crossing/open-water-900.webp"}} 900w, {{asset "/static/img/games/lamplit-crossing/open-water.webp"}} 1792w" sizes="max(100vw, 175vh)" alt="" width="1792" height="1024" fetchpriority="high">
+  <div class="scene-copy">
+    <h1 id="error-title" data-lit>{{if eq .status 404}}This page drifted off{{else if ge .status 500}}Something went wrong on our side{{else}}That request did not work{{end}}</h1>
+    <p class="hero-line">{{.message}}</p>
+    <div class="actions">
+      <a class="button" href="/">Back to the home page</a>
+      <a class="text-link" href="/games">Games</a>
+      <a class="text-link" href="/devlog">Devlog</a>
+    </div>
+  </div>
+</section>
+<script defer src="{{asset "/static/js/lamp.js"}}"></script>
+{{- else}}
+<span class="form-alert">{{if eq .status 429}}Too many tries from your connection. Wait a minute, then try again.{{else if eq .status 403}}This form only accepts posts from this site.{{else}}{{.message}}{{end}}</span>
+{{- end}}
+{{end}}

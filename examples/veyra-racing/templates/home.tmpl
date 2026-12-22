@@ -1,0 +1,63 @@
+{{define "home"}}{{template "head" .}}<main id="main" class="home">
+<section class="hero">
+  <picture class="hero-ground"><source media="(max-aspect-ratio: 9/10)" srcset="{{asset "/static/images/veyra-hero-grid-tall.webp"}}" width="900" height="1612"><img src="{{asset "/static/images/veyra-hero-grid.webp"}}" alt="" width="2240" height="1250" fetchpriority="high"></picture>
+  <picture class="hero-car"><source media="(max-aspect-ratio: 9/10)" srcset="{{asset "/static/images/veyra-hero-car-tall.webp"}}" width="900" height="1612"><img src="{{asset "/static/images/veyra-hero-car.webp"}}" alt="A plain yellow open-wheel racing car seen from directly above, stopped in its painted grid box" width="2240" height="1250" fetchpriority="high"></picture>
+  <div class="hero-copy">
+    <h1 class="paint"><span>{{.JobCount}} jobs</span> <span>on the</span> <span>grid</span></h1>
+    <div class="hero-start"><p>Veyra Racing is hiring engineers, mechanics, machinists and coordinators for Munich, Hinwil and the circuit.</p><a class="button" href="/jobs">See the open roles</a></div>
+  </div>
+</section>
+
+<section class="front-rows">
+  <div class="front-rows-heading"><h2 class="paint">First three rows</h2><p>Six of the {{.JobCount}} open roles, in the order they went on the list. <a href="/jobs">See the full entry list</a>.</p></div>
+  <ol class="grid">{{range $i, $job := .Jobs}}<li class="slot"><span class="slot-position" aria-label="Position {{add $i 1}}">P{{add $i 1}}</span>{{template "slot" $job}}</li>{{end}}</ol>
+</section>
+
+<section class="pit-board">
+  <h2>What do you do?</h2>
+  <form action="/jobs"><div class="field"><label for="home-query">Job title or skill</label><input id="home-query" name="q" type="search" maxlength="200"></div><div class="field"><label for="home-department">Department</label><select id="home-department" name="department"><option value="">Any department</option>{{range .Departments}}<option value="{{.Slug}}">{{.Title}}</option>{{end}}</select></div><button class="button dark" type="submit">Show roles</button></form>
+</section>
+
+<section class="mosaic" aria-labelledby="departments-title">
+  <h2 id="departments-title" class="sr-only">Departments</h2>
+  {{range .Departments}}<a class="mosaic-{{.Slug}}" href="/departments/{{.Slug}}">{{template "photo" (dict "Image" .Image "Alt" .Alt "Sizes" "(max-width: 800px) 100vw, 60vw")}}<h3>{{.Title}}</h3><p>{{.Description}}</p></a>{{end}}
+</section>
+
+<section class="unfilmed">
+  {{template "photo" (dict "Image" "veyra-culture" "Alt" "Four engineers in black shirts eating noodles around a stack of slick tyres in the garage at night" "Sizes" "100vw")}}
+  <div><h2>The part nobody films</h2><p>A design review. A tolerance checked for the second time. The debrief after a run, then dinner on a tool box. Most of the job is this, and it is where the car gets better.</p><p><a href="/life-at-team">What the work is like</a></p></div>
+</section>
+
+{{template "track" .}}
+
+<section class="stories">
+  <div class="stories-heading"><h2>From the journal</h2><a href="/journal">All {{.StoryCount}} stories</a></div>
+  {{range .Posts}}<article><a href="/journal/{{.Slug}}"><h3>{{.Title}}</h3>{{template "photo" (dict "Image" .Metadata.image "Alt" "" "Sizes" "(max-width: 800px) 100vw, 30vw")}}</a><p>{{.Description}}</p></article>{{end}}
+</section>
+
+<section class="ways-in">
+  {{template "photo" (dict "Image" "veyra-early-careers" "Alt" "An apprentice in yellow overalls and safety glasses working at a vice while a technician points with a pencil" "Sizes" "(max-width: 900px) 100vw, 50vw")}}
+  <div><h2>No racing on your CV? Start here.</h2><p>Two jobs are for people at the beginning. Both put you next to someone who has done the work for years.</p>
+  <ul>{{range .Programmes}}<li><h3><a href="/jobs/{{.Slug}}">{{.Title}}</a></h3><p>{{.Type}}, {{.Location}}</p></li>{{end}}</ul>
+  <p><a href="/early-careers">How the early-career routes work</a></p></div>
+</section>
+{{template "alert" .}}</main>{{template "footer" .}}{{end}}
+
+{{define "track"}}<section class="circuit" aria-labelledby="circuit-title">
+  <div class="circuit-copy">
+    <h2 id="circuit-title" class="paint">A lap takes three departments</h2>
+    <div class="sector-tabs" role="group" aria-label="Circuit sectors">
+      <a href="/departments/engineering" data-sector="engineering" class="selected" hx-get="/track/sector/engineering" hx-target="#sector-detail"><span>1</span> Engineering</a>
+      <a href="/departments/race-team" data-sector="race-team" hx-get="/track/sector/race-team" hx-target="#sector-detail"><span>2</span> Race team</a>
+      <a href="/departments/manufacturing" data-sector="manufacturing" hx-get="/track/sector/manufacturing" hx-target="#sector-detail"><span>3</span> Manufacturing</a>
+    </div>
+    <div id="sector-detail" aria-live="polite">{{template "sector-detail" (dict "Title" "Sector one is won before the car runs" "Description" "Aerodynamics and simulation turn the circuit into questions that can be tested, then compare the answers with track data." "Department" "engineering")}}</div>
+  </div>
+  <div class="circuit-stage">
+    <div id="track-scene">
+      <svg class="track-fallback" viewBox="0 0 700 480" role="img" aria-label="Illustrative racing circuit, with the first sector in yellow"><path d="M120 290 C25 220 90 100 200 120 L420 110 Q550 60 580 150 L600 300 Q600 380 490 340 L400 250 Q365 220 340 300 L280 370 Q220 400 210 340 Z" fill="none" stroke="currentColor" stroke-width="13" stroke-linejoin="round"/><path class="track-fallback-sector" d="M120 290 C25 220 90 100 200 120 L420 110" fill="none" stroke-width="13"/></svg>
+    </div>
+    <div class="track-controls" hidden><button class="button secondary" type="button" id="track-play" aria-pressed="true">Pause lap</button><button class="button secondary" type="button" id="track-view" aria-pressed="false">Top view</button><span id="track-progress" aria-hidden="true">Lap 1, 0%</span></div>
+  </div>
+</section><script type="module" src="{{asset "/static/js/track.js"}}"></script>{{end}}
+{{define "sector-detail"}}<h3>{{.Title}}</h3><p>{{.Description}}</p><a href="/jobs?department={{.Department}}">Open roles in this department</a>{{end}}

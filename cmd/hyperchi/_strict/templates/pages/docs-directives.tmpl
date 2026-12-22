@@ -1,0 +1,8 @@
+{{define "docs-directives"}}
+<article class="wrap prose">
+    <h1>Interactions under strict CSP</h1>
+    <p>The theme button uses an event listener in <code>src/main.js</code>. Add client-side behavior there.
+    Use <code>hx-get</code> and <code>hx-target</code> when a handler can render the result.</p>
+    <p>Run <code>hyperchi csp check</code> to find template attributes that need a different implementation.</p>
+</article>
+{{end}}

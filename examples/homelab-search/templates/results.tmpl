@@ -1,0 +1,80 @@
+{{define "results"}}
+{{- $n := len .results.Hits}}
+{{- $opening := not (or .q .type .tag)}}
+<section class="results" aria-labelledby="results-heading" data-query="{{.q}}"{{if and $opening $n}} data-opening{{end}}{{if and .results.Searched (le $n 5)}} data-few{{end}}>
+  <h1 id="results-heading" class="sr-only">{{if .results.Searched}}Search results{{else}}Recently changed{{end}}</h1>
+  {{- if .results.Searched}}
+  <p class="count" role="status"><strong>{{$n}}{{if .results.More}}+{{end}}</strong> {{pluralize "result" $n}} for “{{.q}}”{{with .type}} in {{.}}{{end}}{{with .tag}} under {{.}}{{end}}</p>
+  {{- else if .q}}
+  <p class="count" role="status">“{{.q}}” has no letters or digits to search for. Showing recently changed files.</p>
+  {{- else if .results.Hits}}
+  <p class="count" role="status"><strong>Recently changed</strong>{{with .type}} in {{.}}{{end}}{{with .tag}} under {{.}}{{end}}</p>
+  {{- end}}
+  {{- if .results.Hits}}
+  {{- range $i, $leaf := .leaves}}
+  <div class="leaf">
+    <p class="guide" aria-hidden="true"><span>{{.First}}</span><span class="folio">{{.From}}{{if ne .From .To}} to {{.To}}{{end}}</span><span>{{if ne .From .To}}{{.Last}}{{end}}</span></p>
+    <ol class="hits" start="{{.From}}">
+      {{- range .Hits}}
+      <li class="entry">
+        <p class="headline"><a class="hit" data-result href="/doc/{{.Path}}" hx-get="/doc/{{.Path}}" hx-target="#main" hx-swap="innerHTML show:top showTarget:body" hx-push-url="true">{{.TitleHTML}}</a> <span class="kind">{{.Type}}</span><span class="dots" aria-hidden="true"></span><time class="lead-end" datetime="{{.Modified.Format "2006-01-02T15:04:05Z07:00"}}">{{.Modified.Format "2 Jan 2006"}}</time></p>
+        <p class="address"><span class="path">{{.Path}}</span>, <span class="size">{{bytes .Size}}</span></p>
+        {{- if .Snippet}}
+        <p class="snippet">{{.Snippet}}</p>
+        {{- else if .Reason}}
+        <p class="snippet">Listed only: {{.Reason}}.</p>
+        {{- end}}
+        {{- with .Tags}}
+        <p class="see"><i>See</i> {{range $i, $tag := .}}{{if $i}}, {{end}}<a href="/?tag={{$tag}}">{{$tag}}</a>{{end}}</p>
+        {{- end}}
+      </li>
+      {{- end}}
+    </ol>
+  </div>
+  {{- if and $opening (eq $i 0)}}
+  <nav class="subjects" aria-labelledby="subjects-heading">
+    <h2 id="subjects-heading">Subjects</h2>
+    <ul>
+      {{- range $.subjects}}
+      <li><a class="lead" href="/?tag={{.Name}}"><span class="lead-text">{{.Name}}</span><span class="dots" aria-hidden="true"></span><span class="lead-end">{{.Count}}</span></a></li>
+      {{- end}}
+    </ul>
+    {{- if gt (len $.tags) (len $.subjects)}}
+    <p>The most used. All of them are in the subject list under the search line.</p>
+    {{- end}}
+  </nav>
+  <aside class="notice" aria-labelledby="notice-heading">
+    <span class="plate plate-drawers" aria-hidden="true"></span>
+    <div>
+      <h2 id="notice-heading">How to look things up</h2>
+      <dl>
+        <dt>nginx reload</dt><dd>Both words, anywhere in the file.</dd>
+        <dt>"access list"</dt><dd>The words in that order.</dd>
+        <dt>backu*</dt><dd>Anything that starts that way.</dd>
+        <dt>nginx.conf</dt><dd>The name as written.</dd>
+      </dl>
+    </div>
+  </aside>
+  {{- end}}
+  {{- end}}
+  {{- if .results.More}}<p class="more">These are the first {{$n}}. Add a word, a subject, or a tab to narrow them down.</p>{{end}}
+  {{- else if .results.Searched}}
+  <div class="empty">
+    <span class="plate plate-empty" aria-hidden="true"></span>
+    <div>
+      <h2>Nothing matches.</h2>
+      <p>Try fewer words, a prefix such as <kbd>backu*</kbd>, or a “quoted phrase”.</p>
+      {{- if or .type .tag}}<p>Only {{with .type}}{{.}} files{{else}}files{{end}}{{with .tag}} under {{.}}{{end}} were searched. <a href="/?q={{.q}}">Search everything</a>.</p>{{end}}
+    </div>
+  </div>
+  {{- else}}
+  <div class="empty">
+    <span class="plate {{if $opening}}plate-drawers{{else}}plate-empty{{end}}" aria-hidden="true"></span>
+    <div>
+      <h2>{{if $opening}}The library is empty.{{else}}No files match these filters.{{end}}</h2>
+      {{- if $opening}}{{with .index}}<p>Add files under <span class="path">{{.Root}}</span> and they are listed here within seconds.</p>{{end}}
+      {{- else}}<p><a href="/">Back to the whole library</a>.</p>{{end}}
+    </div>
+  </div>
+  {{- end}}
+</section>{{end}}

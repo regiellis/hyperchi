@@ -1,0 +1,161 @@
+/* Outpost: one painted panorama, framed like a print. The page is the walk
+   down it, and everything that is not the painting is paper. */
+@font-face {
+  font-family: Jost;
+  src: url(/static/fonts/jost-latin.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --paper: #f6eedd;
+  --pine: #12403f;
+  --sea: #0f4a57;
+  --rust: #b8391a;
+  --dawn: #f8d3ae;
+  --edge: clamp(1.25rem, 5vw, 5.5rem);
+  --frame: clamp(.6rem, 1.6vw, 1.75rem);
+}
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--pine);
+  font: 420 1.1875rem/1.5 Jost, Futura, "Century Gothic", sans-serif;
+  text-wrap: pretty;
+}
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2, .wordmark { font-weight: 700; line-height: .95; letter-spacing: -.01em; text-transform: uppercase; text-wrap: balance; }
+h2 { font-size: clamp(2.25rem, 5.2vw, 5rem); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: .08em; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: .16em; }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; }
+::selection { background: var(--rust); color: var(--paper); }
+[x-cloak] { display: none !important; }
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 9; padding: .75rem 1rem; background: var(--pine); color: var(--paper); }
+.skip:focus { top: 1rem; }
+.button { display: inline-block; padding: .8rem 1.5rem; border: 0; background: var(--rust); color: #fff; font: 600 1.125rem/1.2 Jost, sans-serif; text-decoration: none; cursor: pointer; transition: background .15s; }
+.button:hover { background: var(--pine); }
+.button:disabled { opacity: .6; }
+
+/* The panorama */
+.panorama { position: relative; margin: var(--frame); overflow: hidden; }
+.land, .route { position: absolute; inset: 0; width: 100%; height: 100%; }
+.land { object-fit: cover; }
+.route path { fill: none; stroke: var(--rust); stroke-width: 12; stroke-linecap: round; }
+.panorama > :not(.land, .route) { position: relative; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; padding: 1.25rem clamp(1rem, 3vw, 3rem); }
+header .wordmark { font-size: 1.625rem; letter-spacing: .02em; text-decoration: none; }
+header nav { display: flex; gap: clamp(1rem, 2.5vw, 2.25rem); font-weight: 550; }
+header nav a { padding: .4rem 0; text-decoration: none; }
+header nav a:hover { text-decoration: underline; }
+.summit { padding: clamp(.5rem, 2vh, 2rem) clamp(1rem, 3vw, 3rem) 0; text-align: center; }
+h1 { font-size: clamp(3.4rem, 11.4vw, 13rem); line-height: .84; letter-spacing: -.02em; }
+.summit p { max-width: 24em; margin: 1.5rem auto 0; font-size: clamp(1.1875rem, 1.7vw, 1.5rem); line-height: 1.35; font-weight: 500; }
+
+/* Signs on the way down */
+.sign { width: min(27rem, 100%); padding: 1.75rem 1.9rem 2rem; background: var(--paper); }
+.sign h2 { font-size: clamp(1.75rem, 2.7vw, 2.5rem); }
+.sign p { margin-top: .75rem; }
+.shore { color: var(--paper); }
+.shore p { max-width: 15em; margin-bottom: 1.75rem; font-size: clamp(1.75rem, 4vw, 3.75rem); font-weight: 600; line-height: 1.02; letter-spacing: -.015em; text-wrap: balance; }
+
+/* Trip names, pinned where the route passes them */
+.pin { display: none; }
+@media (min-width: 900px) {
+  .panorama { aspect-ratio: 1912 / 6930; }
+  .panorama > .sign, .panorama > .shore, .panorama > .pin { position: absolute; }
+  .sign-idea { left: 4%; top: 24.5%; }
+  .sign-together { right: 4%; top: 36.5%; }
+  .sign-care { left: 4%; top: 49%; }
+  .sign-curious { right: 4%; top: 60.5%; }
+  .shore { right: 4%; bottom: 2.2%; }
+  .pin { display: block; padding: .3rem .8rem .35rem; background: var(--rust); color: #fff; font-weight: 600; text-decoration: none; translate: 0 -50%; }
+  .pin::before { content: ""; position: absolute; right: 100%; top: 50%; width: 2.25rem; height: 3px; background: var(--rust); }
+  .pin:hover { background: var(--pine); }
+  .pin-3 { left: 80%; top: 22.6%; }
+  .pin-0 { left: 67.5%; top: 32%; }
+  .pin-2 { left: 71%; top: 46.4%; }
+  .pin-1 { left: 66%; top: 74.2%; }
+}
+
+/* Trips */
+.trips { display: grid; grid-template-columns: minmax(12rem, 19rem) minmax(0, 1fr); gap: clamp(2rem, 6vw, 7rem); padding: clamp(4rem, 8vw, 8rem) var(--edge); }
+.map { position: relative; align-self: start; }
+.map img { width: 100%; }
+.dot { position: absolute; width: 1.5rem; height: 1.5rem; margin: -.75rem; border: 4px solid var(--paper); border-radius: 50%; background: var(--rust); transition: scale .25s, opacity .25s; }
+.dot.off { scale: .45; opacity: .75; }
+.dot-3 { left: 78%; top: 22%; }
+.dot-0 { left: 60%; top: 31.6%; }
+.dot-2 { left: 67%; top: 45.4%; }
+.dot-1 { left: 62%; top: 77%; }
+.finder-note { max-width: 32em; margin-top: 1.25rem; }
+form { display: grid; grid-template-columns: minmax(12rem, 20rem) auto; justify-content: start; gap: .5rem 1rem; margin: 2.25rem 0; }
+label { grid-column: 1 / -1; font-weight: 600; }
+select { min-width: 0; padding: .75rem .25rem; border: 0; border-bottom: 3px solid var(--pine); border-radius: 0; background: transparent; color: var(--pine); font: 500 1.25rem/1.2 Jost, sans-serif; }
+.status { margin-bottom: 1.25rem; font-weight: 600; }
+.status[role="alert"] { color: #8f2509; }
+.again { padding: .5rem 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.trip { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 2rem; padding: 1.4rem 0 1.6rem; border-top: 3px solid var(--pine); }
+.trip h3 { font-size: clamp(2rem, 4.2vw, 4rem); font-weight: 650; line-height: 1; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.cost { grid-column: 2; grid-row: 1; font-size: clamp(2rem, 4.2vw, 4rem); font-weight: 350; line-height: 1; letter-spacing: -.02em; }
+.terrain { grid-column: 1; margin-top: .5rem; font-weight: 600; color: var(--rust); }
+.about { grid-column: 1; max-width: 34em; }
+
+/* Packing */
+.packing { padding: clamp(4rem, 7vw, 7rem) var(--edge); background: var(--dawn); }
+.packing ul { display: grid; grid-template-columns: 1.35fr .85fr .75fr 1.25fr; gap: 1.5rem clamp(1.5rem, 4vw, 4.5rem); align-items: end; margin: clamp(2rem, 4vw, 3.5rem) 0; }
+.packing li { display: grid; gap: 1.25rem; }
+.packing li p { min-height: 3em; font-weight: 550; line-height: 1.3; }
+
+.questions { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 6vw, 7rem); align-items: center; padding: clamp(4rem, 8vw, 8rem) var(--edge); }
+.questions h2 { margin-bottom: 1.5rem; }
+summary { padding: .7rem 0; font-size: 1.375rem; font-weight: 600; cursor: pointer; }
+summary::marker { color: var(--rust); }
+details p { max-width: 36em; padding-bottom: 1rem; }
+
+footer { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 4rem; padding: clamp(2.5rem, 5vw, 4.5rem) var(--edge); background: var(--sea); color: var(--paper); }
+footer .wordmark { grid-row: 1 / 3; font-size: clamp(3.5rem, 10vw, 11rem); letter-spacing: -.03em; line-height: .8; }
+footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
+
+/* The route is drawn as you walk it. Without scroll timelines it is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .panorama { view-timeline: --walk block; }
+    .route path { stroke-dasharray: 1; animation: walk linear both; animation-timeline: --walk; animation-range: contain 0% contain 82%; }
+    @keyframes walk { from { stroke-dashoffset: .985; } to { stroke-dashoffset: 0; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+@media (max-width: 899px) {
+  .panorama { padding-bottom: 3rem; }
+  .sign { margin: 0 1rem; width: auto; max-width: 25rem; }
+  .sign-idea { margin-top: clamp(22rem, 66vw, 34rem); }
+  .sign-together, .sign-curious { margin: 20rem 1rem 0 auto; }
+  .sign-care { margin-top: 20rem; }
+  .shore { margin: 26rem 1.25rem 0; }
+  .trips { grid-template-columns: minmax(0, 1fr); }
+  .map { display: none; }
+  .packing ul { grid-template-columns: 1fr 1fr; }
+  .packing li img { max-height: 15rem; width: auto; }
+  .questions, footer { grid-template-columns: minmax(0, 1fr); }
+  footer .wordmark { grid-row: auto; font-size: 18vw; }
+}
+@media (max-width: 560px) {
+  body { font-size: 1.125rem; }
+  header { flex-wrap: wrap; padding-bottom: 0; }
+  header nav { gap: 1.1rem; font-size: 1.0625rem; }
+  h1 { font-size: 12.8vw; padding-top: 1.75rem; }
+  .summit p { margin-top: 1rem; }
+  form { grid-template-columns: minmax(0, 1fr); }
+  .button { justify-self: start; }
+  .trip { gap: .25rem 1rem; }
+}

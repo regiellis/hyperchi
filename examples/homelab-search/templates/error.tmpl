@@ -1,0 +1,5 @@
+{{define "error"}}<div class="missing" role="alert">
+  <h1 class="lead"><span class="lead-text">{{with .message}}{{.}}{{else}}Something went wrong.{{end}}</span><span class="dots" aria-hidden="true"></span><span class="lead-end">{{.status}}</span></h1>
+  <p><a href="/">Back to the library</a>, or look for it by name above.</p>
+  <span class="plate plate-loupe" aria-hidden="true"></span>
+</div>{{end}}

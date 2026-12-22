@@ -1,0 +1,9 @@
+{{define "index"}}
+<article class="wrap prose">
+    <h1>Strict CSP starter</h1>
+    <p>Use Go templates for markup, htmx for server updates, and external JavaScript for local interactions.</p>
+    <button type="button" class="btn btn-primary" hx-get="/api/time" hx-target="#result">Get server time</button>
+    <p id="result" aria-live="polite"></p>
+    <a href="/docs/directives">Write an interaction under strict CSP</a>
+</article>
+{{end}}

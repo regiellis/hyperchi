@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="htmx-config" content='{"defaultTimeout":10000}'>
+<title>Relay | Work moves better together</title>
+<meta name="description" content="An invented team product, built with HyperChi and Jet. The pricing on this page is rendered on the server.">
+<meta name="theme-color" content="#fffdf6">
+<link rel="icon" href="/static/img/examples/relay/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/caprasimo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/examples/relay.css">
+<script defer src="/static/js/htmx.min.js"></script>
+<script defer src="/static/js/marketing.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav aria-label="Main"><a href="#workflow">Why Relay</a><a href="#pricing">Pricing</a></nav>
+  <a class="wordmark" href="#top">Relay</a>
+  <nav aria-label="More"><a href="#questions">Questions</a><a href="/docs/jet">How it is built</a></nav>
+</header>
+<main id="main">
+<section class="hero">
+  <h1><span>Less chasing.</span> <span>More making.</span></h1>
+  <img src="/static/img/examples/relay/baton.webp" width="1792" height="768" alt="Two arms reach in from either side and both hold one relay baton, blue on the left and red on the right" fetchpriority="high">
+  <div class="hero-foot">
+    <p>A shared place for the decisions, details, and next steps that keep good work moving.</p>
+    <a class="button" href="#workflow">See how it moves</a>
+  </div>
+</section>
+<section class="around">
+  <div class="ring"><img src="/static/img/examples/relay/table.webp" width="1280" height="1280" alt="Eight hands reach in from every side, each with a different tool" loading="lazy"><p aria-hidden="true">the<br>work</p></div>
+  <div>
+    <h2>The work is not the problem. It is everything around it.</h2>
+    <p>The brief in one tab. The feedback in another. The decision nobody can find. Relay puts the project back in one place.</p>
+  </div>
+</section>
+<section class="legs-section" id="workflow">
+  <h2>From first thought to final handoff</h2>
+  <ol class="legs">
+    <li><img src="/static/img/examples/relay/note.webp" width="1000" height="1000" alt="" loading="lazy"><div><h3>Set a direction</h3><p>Write the brief, agree on the outcome, and give everyone the same place to start.</p></div></li>
+    <li><img src="/static/img/examples/relay/folder.webp" width="1000" height="667" alt="" loading="lazy"><div><h3>Keep the context</h3><p>Put decisions beside the work. You can see what changed, and why, without digging through messages.</p></div></li>
+    <li><img src="/static/img/examples/relay/key.webp" width="1000" height="1000" alt="" loading="lazy"><div><h3>Hand it over</h3><p>Name the next step and who has it. They get the whole project with it, so nothing needs explaining twice.</p></div></li>
+  </ol>
+</section>
+<section class="inside">
+  <h2>What a project holds</h2>
+  <dl>
+    <div><dt>Project rooms</dt><dd>One lasting home for the brief, the files, and the decisions.</dd></div>
+    <div><dt>Weekly digest</dt><dd>What moved, what is next, and what is waiting on someone.</dd></div>
+    <div><dt>Guest reviews</dt><dd>Bring a client into one conversation and none of the others.</dd></div>
+    <div><dt>Handoffs</dt><dd>Close a project with its history intact, ready for whoever opens it next.</dd></div>
+  </dl>
+</section>
+<section class="pricing" id="pricing">
+  <h2>Two plans, both small</h2>
+  <form method="get" action="/examples/jet#pricing" hx-get="/examples/jet/pricing" hx-target="#pricing-result" hx-indicator="#pricing-loading">
+    <label for="billing">Billing period</label>
+    <select id="billing" name="billing"><option value="monthly" {{if .Billing == "monthly"}}selected{{end}}>Monthly</option><option value="annual" {{if .Billing == "annual"}}selected{{end}}>Annual, two months free</option></select>
+    <button class="button" type="submit">Update pricing</button>
+    <span class="htmx-indicator" id="pricing-loading" role="status">Updating…</span>
+  </form>
+  <p class="request-error" role="alert" hidden>Pricing could not be loaded. Please try again.</p>
+  <div id="pricing-result" aria-live="polite">{{include "pricing.jet"}}</div>
+</section>
+<section class="closing">
+  <img src="/static/img/examples/relay/box.webp" width="1000" height="667" alt="Two hands tie a red ribbon round a finished box" loading="lazy">
+  <div><h2>Finished means someone else can pick it up.</h2><p>Give your next project a shared home from the first day.</p><a class="button" href="#pricing">Compare the plans</a></div>
+</section>
+<section class="questions" id="questions">
+  <h2>Before you move in</h2>
+  <div>
+    <details open><summary>What is included in both plans?</summary><p>Project rooms, notes, files, and the weekly digest. The studio plan adds guest reviews.</p></details>
+    <details><summary>How does annual billing work?</summary><p>The plans show a monthly equivalent, with the full yearly charge written underneath. All prices are made up.</p></details>
+    <details><summary>Can I sign up?</summary><p>No. Relay is a demonstration, so there is no account or checkout. The pricing selector is a real request to a Go handler that renders a Jet fragment.</p></details>
+  </div>
+</section>
+</main>
+<footer>
+  <img src="/static/img/examples/relay/letter.webp" width="1000" height="1000" alt="" loading="lazy">
+  <div><p class="wordmark">Relay</p><p>An invented product and a working HyperChi example, rendered with Jet and updated with htmx.</p>
+  <nav aria-label="About this example"><a href="/docs/jet">How this page works</a><a href="/showcase">Back to HyperChi</a><a href="#top">Back to top</a></nav></div>
+</footer>
+</body>
+</html>

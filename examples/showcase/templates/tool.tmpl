@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>{{template "site-head" .}}</head>
+<body hc-data="site()" id="top">
+{{template "site-nav" .}}
+<main id="main" class="section-space detail">
+  <header class="detail-head">
+    <p class="crumb"><a href="/tools">Tools</a><code>{{.tool.Command}}</code></p>
+    <h1 data-enter>{{.tool.Name}}</h1>
+    <p class="detail-lede" data-enter>{{.tool.Summary}}</p>
+  </header>
+  {{if .tool.Image}}<img class="detail-picture" src="{{asset .tool.Image}}" alt="{{.tool.Alt}}" width="1600" height="1000" decoding="async">{{end}}
+  <div class="detail-body">
+    <section aria-label="About">
+      {{range .tool.Story}}<p>{{.}}</p>{{end}}
+      <p class="detail-links"><a class="text-link" href="{{.tool.MoreURL}}">{{.tool.More}}</a><a class="text-link" href="{{.tool.Source}}">Source</a></p>
+    </section>
+    <section aria-labelledby="steps-title">
+      <h2 id="steps-title">Run it</h2>
+      <dl class="commands">
+        {{range .tool.Steps}}<div><dt><code>{{.Command}}</code></dt><dd>{{.Does}}</dd></div>{{end}}
+      </dl>
+    </section>
+  </div>
+  <section class="facts" aria-labelledby="facts-title">
+    <h2 id="facts-title">{{if eq .tool.Slug "agent-eval"}}Recorded runs, Claude Sonnet{{else if eq .tool.Slug "csp-check"}}What it catches{{else}}Good to know{{end}}</h2>
+    <dl>{{range .tool.Facts}}<div><dt>{{.Call}}</dt><dd>{{.Job}}</dd></div>{{end}}</dl>
+  </section>
+  <a class="next-up" href="{{.next.URL}}"><span>Next tool</span><b>{{.next.Name}}</b></a>
+</main>
+{{template "site-footer" .}}
+{{template "site-scripts" .}}
+</body>
+</html>

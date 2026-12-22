@@ -1,0 +1,8 @@
+<div class="plans">{{range .Plans}}<article class="plan">
+  <h3>{{.Name}}</h3>
+  <p class="price">{{.Price}}</p>
+  <p class="per">a month</p>
+  <p>{{.Description}}</p>
+  <ul><li>Unlimited project notes</li><li>Shared milestones and files</li><li>Weekly team digest</li></ul>
+</article>{{end}}</div>
+<p class="billing-note">{{.Note}} These are example prices: no account, payment, or subscription is created.</p>

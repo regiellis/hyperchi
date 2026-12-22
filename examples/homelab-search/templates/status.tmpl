@@ -1,0 +1,14 @@
+{{define "index-status-body"}}{{with .index}}<h2>This printing</h2>
+<dl class="tally">
+  <div><dt>Files</dt><dd>{{.Files}}</dd></div>
+  <div><dt>Searchable</dt><dd>{{.Indexed}}</dd></div>
+  <div><dt>Listed only</dt><dd>{{.Skipped}}</dd></div>
+</dl>
+<div class="imprint">
+  <p>{{if .Scanning}}<strong>Reading the library now, scanning.</strong>{{else}}The index is up to date.{{end}} {{if .LastScan.IsZero}}Not scanned yet.{{else}}Last {{.LastPass}} at <time datetime="{{.LastScan.Format "2006-01-02T15:04:05Z07:00"}}">{{.LastScan.Format "15:04:05"}}</time>{{if .Changed}}, {{.Changed}} {{pluralize "file" .Changed}} updated{{end}}.{{end}} Set from <span class="path">{{.Root}}</span>.</p>
+  {{- with .Errors}}
+  <details class="errors"><summary>{{len .}} {{pluralize "problem" (len .)}} in the last pass</summary><ul>{{range .}}<li>{{.}}</li>{{end}}</ul></details>
+  {{- end}}
+  <button type="button" class="text-btn" hx-post="/rescan" hx-target="#index-status" hx-swap="innerHTML"{{if .Scanning}} disabled{{end}}>Rescan now</button>
+</div>
+{{- end}}{{end}}

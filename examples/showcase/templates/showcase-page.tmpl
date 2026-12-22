@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>{{template "site-head" .}}</head>
+<body hc-data="site()" id="top">
+{{template "site-nav" .}}
+<main id="main" class="section-space detail">
+  <header class="detail-head">
+    <p class="crumb"><a href="/showcase">Showcase</a><span>{{.site.Kind}}</span></p>
+    <h1 data-enter>{{.site.Name}}</h1>
+    <p class="detail-lede" data-enter>{{.site.Summary}}</p>
+    <p class="detail-actions">
+      {{if .site.URL}}<a class="btn btn-primary" href="{{.site.URL}}">Visit {{.site.Host}} <span aria-hidden="true">↗</span></a>{{end}}
+      {{if .site.Live}}<a class="btn btn-primary" href="{{.site.Live}}">Open it here</a>{{end}}
+      {{if .site.Source}}<a class="btn {{if or .site.URL .site.Live}}btn-ghost{{else}}btn-primary{{end}}" href="{{.site.Source}}">Read the source <span aria-hidden="true">↗</span></a>{{end}}
+    </p>
+  </header>
+  <img class="detail-picture" src="{{asset .site.Image}}" alt="{{.site.Alt}}" width="1200" height="750" decoding="async">
+  <div class="detail-body">
+    <section aria-label="About">
+      {{range .site.Story}}<p>{{.}}</p>{{end}}
+      {{if .site.Run}}<h2>Run it</h2><pre class="run"><code>git clone https://github.com/regiellis/hyperchi
+{{.site.Run}}</code></pre>{{end}}
+    </section>
+    <section class="facts" aria-labelledby="uses-title">
+      <h2 id="uses-title">What it uses</h2>
+      <dl>{{range .site.Uses}}<div><dt>{{.Call}}</dt><dd>{{.Job}}</dd></div>{{end}}</dl>
+    </section>
+  </div>
+  <a class="next-up" href="{{.next.Page}}"><span>Next</span><b>{{.next.Name}}</b></a>
+</main>
+{{template "site-footer" .}}
+{{template "site-scripts" .}}
+</body>
+</html>

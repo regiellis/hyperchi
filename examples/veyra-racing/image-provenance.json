@@ -1,0 +1,256 @@
+{
+  "note": "Every photograph is generated. The team, people, places and car do not exist.",
+  "processing": "Encoded as WebP, with a 900 px version for small screens. The yellows were shifted to one hue so the set matches the site.",
+  "hero": {
+    "files": [
+      "veyra-hero-grid.webp",
+      "veyra-hero-car.webp",
+      "veyra-hero-grid-tall.webp",
+      "veyra-hero-car-tall.webp",
+      "tarmac.webp",
+      "paint.webp"
+    ],
+    "provider": "Nano Banana Pro via Comfy Cloud, small sticker painted out",
+    "model": "vertexai/nano-banana-pro",
+    "aspectRatio": "16:9",
+    "resolution": "2K",
+    "seed": null,
+    "prompt": "Straight-down overhead photograph of a single open-wheel grand prix race car parked in a painted white grid box on dark, coarse, rubber-streaked tarmac. The car is an original design: plain solid yolk-yellow bodywork with one broad matte black stripe along its spine, bare black slick tyres, dark carbon wings. Absolutely no logos, no lettering, no numbers, no sponsor marks, no badges anywhere. The car lies horizontally with its nose pointing right, filling the right half of the frame. The left half is empty tarmac with one thick white painted grid line and faint tyre marks. Hard low evening sun from the top left throws a long crisp shadow of the car. Real tarmac grain, 35mm editorial sports photography, slight film grain, high contrast, true blacks.",
+    "edits": "Split into an empty grid box and a transparent layer with the car and its shadow; the ground under the car was rebuilt from the same tarmac. The tall files are the same picture turned upright. The page background tile is cut from it; the worn-paint mask is made from its grain and generated noise."
+  },
+  "photographs": {
+    "provider": "Qwen Image 2.1 Turbo, run locally in ComfyUI",
+    "sampler": "euler, 8 steps, CFG 1",
+    "assets": {
+      "veyra-team": {
+        "files": [
+          "veyra-team-900.webp",
+          "veyra-team.webp"
+        ],
+        "seed": 2001,
+        "size": [
+          1792,
+          1024
+        ],
+        "prompt": "Documentary motorsport photograph shot on 35mm film with hard direct flash. Six race team members stand loosely along a concrete pit wall at dusk, talking and laughing, seen from low on the tarmac: a tall Black man with a grey beard, a young woman in a hijab, a heavyset red-haired man, a grey-haired woman, a young South Asian man, a woman with short blonde hair. Plain yellow or plain black mechanic overalls, plain solid matte black leather work boots with no stripes. Egg-yolk yellow and matte black are the only strong colours; everything else is dark tarmac grey, white and carbon. Plain surfaces: no logos, no lettering, no numbers, no badges, no sponsor marks. High contrast, true blacks, fine film grain, candid, unposed."
+      },
+      "veyra-culture": {
+        "files": [
+          "veyra-culture-900.webp",
+          "veyra-culture.webp"
+        ],
+        "seed": 2002,
+        "size": [
+          1792,
+          1024
+        ],
+        "prompt": "Documentary motorsport photograph shot on 35mm film with hard direct flash. Four race engineers eat noodles from white bowls in a garage late at night, sitting on tool boxes around a stack of bare smooth slick racing tyres, laughing: a Black woman with braids, an older white man with a moustache, a young Asian man, a bald man with plain yellow ear defenders round his neck. All wear plain black t-shirts. Egg-yolk yellow and matte black are the only strong colours; everything else is dark tarmac grey, white and carbon. Plain surfaces: no logos, no lettering, no numbers, no badges, no sponsor marks. High contrast, true blacks, fine film grain, candid, unposed."
+      },
+      "veyra-early-careers": {
+        "files": [
+          "veyra-early-careers-900.webp",
+          "veyra-early-careers.webp"
+        ],
+        "seed": 1034,
+        "size": [
+          1792,
+          1024
+        ],
+        "prompt": "Documentary motorsport photograph shot on 35mm film with hard direct flash. A young apprentice woman in plain yellow overalls and safety glasses tightens a suspension wishbone clamped in a vice while an older technician points at it with a pencil. Yolk yellow and matte black are the only strong colours; everything else is dark tarmac grey, white and carbon. Plain surfaces: no logos, no lettering, no numbers, no badges, no sponsor marks, blank screens show only simple curves. High contrast, true blacks, fine film grain, candid, unposed."
+      },
+      "veyra-locations": {
+        "files": [
+          "veyra-locations-900.webp",
+          "veyra-locations.webp"
+        ],
+        "seed": 1051,
+        "size": [
+          1792,
+          1024
+        ],
+        "prompt": "Documentary motorsport photograph shot on 35mm film with hard direct flash. Aerial view at blue hour of a low black factory building with a saw-tooth glass roof glowing yellow, a wet empty test track curving round it, forest and dark hills behind. Yolk yellow and matte black are the only strong colours; everything else is dark tarmac grey, white and carbon. Plain surfaces: no logos, no lettering, no numbers, no badges, no sponsor marks, blank screens show only simple curves. High contrast, true blacks, fine film grain, candid, unposed."
+      },
+      "veyra-engineering": {
+        "files": [
+          "veyra-engineering-900.webp",
+          "veyra-engineering.webp"
+        ],
+        "seed": 1068,
+        "size": [
+          1792,
+          1024
+        ],
+        "prompt": "Documentary motorsport photograph shot on 35mm film with hard direct flash. Straight-down overhead view of a large black table where three engineers lean over a full-size carbon front wing, hands and yellow sleeves entering the frame from different sides, calipers and pencils scattered. Yolk yellow and matte black are the only strong colours; everything else is dark tarmac grey, white and carbon. Plain surfaces: no logos, no lettering, no numbers, no badges, no sponsor marks, blank screens show only simple curves. High contrast, true blacks, fine film grain, candid, unposed.",
+        "edits": "Cropped and brightened; the crop removes a badge from a sleeve."
+      },
+      "veyra-race-team": {
+        "files": [
+          "veyra-race-team-900.webp",
+          "veyra-race-team.webp"
+        ],
+        "seed": 2013,
+        "size": [
+          1792,
+          1024
+        ],
+        "prompt": "Documentary motorsport photograph shot on 35mm film with hard direct flash. Low angle photograph of a pit crew of six people in plain black full-face helmets and plain yellow overalls kneeling around the front wheel of a yellow open-wheel formula single-seater racing car, one holds a wheel gun on the wheel hub, one pulls a smooth slick tyre away, sparks and dust frozen in the air, pit lane at night. Egg-yolk yellow and matte black are the only strong colours; everything else is dark tarmac grey, white and carbon. Plain surfaces: no logos, no lettering, no numbers, no badges, no sponsor marks. High contrast, true blacks, fine film grain, candid, unposed."
+      },
+      "veyra-manufacturing": {
+        "files": [
+          "veyra-manufacturing-900.webp",
+          "veyra-manufacturing.webp"
+        ],
+        "seed": 1102,
+        "size": [
+          1792,
+          1024
+        ],
+        "prompt": "Documentary motorsport photograph shot on 35mm film with hard direct flash. Close view of gloved hands laying a sheet of black carbon weave into a curved yellow mould, the weave catching the light. Yolk yellow and matte black are the only strong colours; everything else is dark tarmac grey, white and carbon. Plain surfaces: no logos, no lettering, no numbers, no badges, no sponsor marks, blank screens show only simple curves. High contrast, true blacks, fine film grain, candid, unposed."
+      },
+      "veyra-operations": {
+        "files": [
+          "veyra-operations-900.webp",
+          "veyra-operations.webp"
+        ],
+        "seed": 1119,
+        "size": [
+          1792,
+          1024
+        ],
+        "prompt": "Documentary motorsport photograph shot on 35mm film with hard direct flash. A logistics coordinator in a plain yellow jacket walks between tall stacks of plain black flight cases on a wet airport apron at night, clipboard under one arm, cargo plane belly above. Yolk yellow and matte black are the only strong colours; everything else is dark tarmac grey, white and carbon. Plain surfaces: no logos, no lettering, no numbers, no badges, no sponsor marks, blank screens show only simple curves. High contrast, true blacks, fine film grain, candid, unposed.",
+        "edits": "A blank placard on the aircraft was painted out."
+      },
+      "veyra-story-aero": {
+        "files": [
+          "veyra-story-aero-900.webp",
+          "veyra-story-aero.webp"
+        ],
+        "seed": 2101,
+        "size": [
+          1792,
+          1024
+        ],
+        "prompt": "Documentary motorsport photograph shot on 35mm film with hard direct flash. Side view inside a dark wind tunnel test section: a small plain yellow scale model of an open-wheel single-seater race car hangs in mid air from a thin vertical steel strut. Many thin parallel horizontal streamlines of white smoke flow from left to right, bending smoothly up and over the model's nose, cockpit and rear wing. Egg-yolk yellow and matte black are the only strong colours; everything else is dark tarmac grey, white and carbon. Plain surfaces: no logos, no lettering, no numbers, no badges, no sponsor marks. High contrast, true blacks, fine film grain."
+      },
+      "veyra-story-pit": {
+        "files": [
+          "veyra-story-pit-900.webp",
+          "veyra-story-pit.webp"
+        ],
+        "seed": 2102,
+        "size": [
+          1792,
+          1024
+        ],
+        "prompt": "Documentary motorsport photograph shot on 35mm film with hard direct flash. A long row of twelve wide smooth black racing slick tyres wrapped in plain black heated blankets, standing upright in a perfect line on pit lane tarmac at night, seen at a low angle along the row, one thick painted yellow line and one white line on the ground, long flash shadows, nobody present, nothing else on the ground. Egg-yolk yellow and matte black are the only strong colours; everything else is dark tarmac grey, white and carbon. Plain surfaces: no logos, no lettering, no numbers, no badges, no sponsor marks. High contrast, true blacks, fine film grain."
+      },
+      "veyra-story-workshop": {
+        "files": [
+          "veyra-story-workshop-900.webp",
+          "veyra-story-workshop.webp"
+        ],
+        "seed": 2201,
+        "size": [
+          1792,
+          1024
+        ],
+        "prompt": "Documentary motorsport photograph shot on 35mm film with hard direct flash. In a dark composites workshop a woman technician with short dark hair and clear safety glasses holds a long curved polished carbon fibre race car part up to a single yellow work lamp and sights along its edge, thin white cotton gloves, the woven surface catching the light. Egg-yolk yellow and matte black are the only strong colours; everything else is dark tarmac grey, white and carbon. Plain surfaces: no logos, no lettering, no numbers, no badges, no sponsor marks, no writing. High contrast, true blacks, fine film grain, candid, unposed."
+      },
+      "veyra-story-graduate": {
+        "files": [
+          "veyra-story-graduate-900.webp",
+          "veyra-story-graduate.webp"
+        ],
+        "seed": 2202,
+        "size": [
+          1792,
+          1024
+        ],
+        "prompt": "Documentary motorsport photograph shot on 35mm film with hard direct flash. A young man with curly hair in a plain black sweatshirt sits forward in a dark simulator room lit only by three wide curved screens showing an empty grey race track with white edge lines, one hand pointing at a corner on the middle screen, seen from behind his shoulder. Egg-yolk yellow and matte black are the only strong colours; everything else is dark tarmac grey, white and carbon. Plain surfaces: no logos, no lettering, no numbers, no badges, no sponsor marks, no writing. High contrast, true blacks, fine film grain, candid, unposed."
+      },
+      "veyra-story-logistics": {
+        "files": [
+          "veyra-story-logistics-900.webp",
+          "veyra-story-logistics.webp"
+        ],
+        "seed": 1204,
+        "size": [
+          1792,
+          1024
+        ],
+        "prompt": "Documentary motorsport photograph shot on 35mm film with hard direct flash. Looking straight down into an open black flight case with yellow foam cut-outs, each holding a shining machined metal part, two hands closing the lid. Yolk yellow and matte black are the only strong colours; everything else is dark tarmac grey, white and carbon. Plain surfaces: no logos, no lettering, no numbers, no badges, no sponsor marks, blank screens show only simple curves. High contrast, true blacks, fine film grain, candid, unposed."
+      },
+      "veyra-story-feedback": {
+        "files": [
+          "veyra-story-feedback-900.webp",
+          "veyra-story-feedback.webp"
+        ],
+        "seed": 2203,
+        "size": [
+          1792,
+          1024
+        ],
+        "prompt": "Documentary motorsport photograph shot on 35mm film with hard direct flash. Debrief in the back of a race truck at night: a young woman racing driver with a long braid, wearing a plain yellow race suit, draws the shape of a corner in the air with one hand. Around a small high table a Black woman engineer with glasses, an older white-bearded man, a South Asian man and a red-haired woman, all in plain black shirts, lean in and listen. Egg-yolk yellow and matte black are the only strong colours; everything else is dark tarmac grey, white and carbon. Plain surfaces: no logos, no lettering, no numbers, no badges, no sponsor marks, no writing. High contrast, true blacks, fine film grain, candid, unposed."
+      },
+      "veyra-job-dynamics": {
+        "files": [
+          "veyra-job-dynamics-900.webp",
+          "veyra-job-dynamics.webp"
+        ],
+        "seed": 2204,
+        "size": [
+          1792,
+          1024
+        ],
+        "prompt": "Documentary motorsport photograph shot on 35mm film with hard direct flash. At night in a pit lane a woman engineer in plain black overalls with a head torch lies on her side on the tarmac beside the bare front suspension of a low yellow open-wheel single-seater racing car, exposed smooth slick tyre and thin black carbon wishbones, holding a steel height gauge between the floor of the car and the ground. Egg-yolk yellow and matte black are the only strong colours; everything else is dark tarmac grey, white and carbon. Plain surfaces: no logos, no lettering, no numbers, no badges, no sponsor marks, no writing. High contrast, true blacks, fine film grain, candid, unposed."
+      },
+      "veyra-job-software": {
+        "files": [
+          "veyra-job-software-900.webp",
+          "veyra-job-software.webp"
+        ],
+        "seed": 1255,
+        "size": [
+          1792,
+          1024
+        ],
+        "prompt": "Documentary motorsport photograph shot on 35mm film with hard direct flash. A woman with grey hair and headphones on a pit wall stool at night, face lit by a laptop, rain on the clear canopy above her, yellow jacket. Yolk yellow and matte black are the only strong colours; everything else is dark tarmac grey, white and carbon. Plain surfaces: no logos, no lettering, no numbers, no badges, no sponsor marks, blank screens show only simple curves. High contrast, true blacks, fine film grain, candid, unposed."
+      },
+      "veyra-job-cnc": {
+        "files": [
+          "veyra-job-cnc-900.webp",
+          "veyra-job-cnc.webp"
+        ],
+        "seed": 1272,
+        "size": [
+          1792,
+          1024
+        ],
+        "prompt": "Documentary motorsport photograph shot on 35mm film with hard direct flash. Inside a milling machine: a spinning cutter carves a block of aluminium, white coolant spraying in frozen droplets, a yellow glow through the safety window. Yolk yellow and matte black are the only strong colours; everything else is dark tarmac grey, white and carbon. Plain surfaces: no logos, no lettering, no numbers, no badges, no sponsor marks, blank screens show only simple curves. High contrast, true blacks, fine film grain, candid, unposed."
+      },
+      "veyra-job-electronics": {
+        "files": [
+          "veyra-job-electronics-900.webp",
+          "veyra-job-electronics.webp"
+        ],
+        "seed": 1289,
+        "size": [
+          1792,
+          1024
+        ],
+        "prompt": "Documentary motorsport photograph shot on 35mm film with hard direct flash. Macro photograph of tweezers placing a tiny connector into a dense bundle of black and yellow braided wires laid out on a pegged harness board. Yolk yellow and matte black are the only strong colours; everything else is dark tarmac grey, white and carbon. Plain surfaces: no logos, no lettering, no numbers, no badges, no sponsor marks, blank screens show only simple curves. High contrast, true blacks, fine film grain, candid, unposed."
+      },
+      "veyra-recruitment": {
+        "files": [
+          "veyra-recruitment.webp"
+        ],
+        "seed": 2301,
+        "size": [
+          1536,
+          1024
+        ],
+        "prompt": "Documentary motorsport photograph shot on 35mm film. Early morning sun, long shadows. An older woman with short grey hair in a plain yellow jacket and a young Black man in a plain black jacket sit side by side on a low concrete pit wall, turned toward each other in conversation, she is listening, he is explaining something with open hands. Behind them an empty dark racing circuit with a white edge line, no other objects on the wall. Egg-yolk yellow and matte black are the only strong colours; everything else is dark tarmac grey, white and carbon. Plain surfaces: no logos, no lettering, no numbers, no badges. High contrast, fine film grain, candid, unposed."
+      }
+    }
+  }
+}

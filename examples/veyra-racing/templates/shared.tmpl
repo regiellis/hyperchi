@@ -1,0 +1,96 @@
+{{define "head"}}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{.Title}} | Veyra Racing</title>
+  <meta name="description" content="{{.Description}}">
+  <meta name="theme-color" content="#35312b">
+  <link rel="icon" href="{{asset "/static/favicon.svg"}}">
+  <link rel="preload" href="/static/fonts/sofia-sans-extra-condensed-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/sofia-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{asset "/static/site.css"}}">
+  <meta name="htmx-config" content='{"includeIndicatorCSS":false}'>
+  <link rel="alternate" type="application/rss+xml" title="Veyra Racing journal" href="/rss.xml">
+  <script defer src="{{asset "/static/js/htmx.min.js"}}"></script>
+  <script defer src="{{asset "/static/js/hyperchi-directives.js"}}"></script>
+  <script defer src="{{asset "/static/js/site.js"}}"></script>
+</head>
+<body hc-data="careers()" hc-persist="saved:veyra-racing-saved" hc-on:keydown="shortcut($event)" hc-on:click="dismissMenus($event)">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Veyra Racing home"><img src="{{asset "/static/favicon.svg"}}" width="40" height="40" alt=""><span>Veyra Racing</span></a>
+  <nav class="desktop-nav" aria-label="Main navigation">
+    <a href="/jobs">Open roles</a>
+    <details class="mega-menu">
+      <summary>The team</summary>
+      <div class="mega-panel">
+        <div class="mega-departments">{{range .Departments}}<a href="/departments/{{.Slug}}">{{.Title}}</a>{{end}}</div>
+        <div class="mega-list">
+          <a href="/team">How the team fits together</a>
+          <a href="/life-at-team">What the work is like</a>
+          <a href="/locations">Munich, Hinwil and the circuit</a>
+          <a href="/departments">All four departments</a>
+          <a href="/track">The circuit in three sectors</a>
+        </div>
+        <div class="mega-list">
+          <a href="/faq">Before you apply</a>
+          <a href="/interview">Book a recruiter conversation</a>
+          <a href="/contact">Ask a recruiter</a>
+          <a href="/alerts">Set a job alert</a>
+        </div>
+      </div>
+    </details>
+    <a href="/early-careers">Early careers</a>
+    <a href="/journal">Journal</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="search-link" href="/search" hc-on:click.prevent="openSearch()">Search</a>
+    <a class="saved-link" href="/saved">Saved <span hc-cloak hc-text="saved.length">0</span></a>
+  </div>
+  <details class="mobile-nav">
+    <summary>Menu</summary>
+    <nav aria-label="Mobile navigation">
+      <a href="/jobs">Open roles</a><a href="/departments">Departments</a><a href="/team">The team</a><a href="/early-careers">Early careers</a><a href="/journal">Journal</a><a href="/track">The circuit</a><a href="/saved">Saved roles</a><a href="/search" hc-on:click.prevent="openSearch()">Search</a><a href="/alerts">Job alerts</a>
+    </nav>
+  </details>
+</header>
+<dialog id="site-search" class="search-dialog" aria-labelledby="search-dialog-title" hc-on:click.self="$event.currentTarget.close()" hc-on:keydown="searchKeys($event)">
+  <div class="dialog-body">
+    <div class="dialog-heading"><h2 id="search-dialog-title">Search</h2><button class="button secondary" type="button" hc-on:click="document.getElementById('site-search').close()">Close</button></div>
+    <form action="/search" method="get" hx-get="/search" hx-target="#overlay-results" hx-trigger="submit, input delay:250ms" hx-sync="this:replace" hc-data="{query:''}">
+      <div class="search-row">
+        <div class="field"><label for="overlay-query">Job title, skill or story</label><input id="overlay-query" type="search" name="q" hc-model="query" maxlength="200" autocomplete="off"></div>
+        <div class="field"><label for="overlay-section">Look in</label><select id="overlay-section" name="section"><option value="">Everything</option><option value="jobs">Open roles</option><option value="journal">Journal</option><option value="team">Team pages</option></select></div>
+        <button class="text-button" type="button" hc-cloak hc-show="query.length > 0" hc-on:click="query='';document.getElementById('overlay-query').value='';document.getElementById('overlay-query').dispatchEvent(new Event('input',{bubbles:true}))">Clear</button>
+      </div>
+      <button class="sr-only" type="submit">Search</button>
+      <p data-network-status class="field-error" role="status"></p>
+    </form>
+    <div id="overlay-results" class="search-results" aria-live="polite"><p>Try “aerodynamics”, “mechanic” or “Hinwil”. Use the up and down keys to move through results.</p></div>
+  </div>
+</dialog>{{end}}
+
+{{define "footer"}}<footer class="site-footer">
+  <div class="finish-line" aria-hidden="true"></div>
+  <div class="footer-links">
+    <nav aria-label="Jobs"><h2>Jobs</h2><a href="/jobs">Open roles</a><a href="/departments">Departments</a><a href="/early-careers">Early careers</a><a href="/saved">Saved roles</a><a href="/alerts">Job alerts</a></nav>
+    <nav aria-label="The team"><h2>The team</h2><a href="/team">How it fits together</a><a href="/life-at-team">What the work is like</a><a href="/locations">Locations</a><a href="/journal">Journal</a><a href="/track">The circuit</a></nav>
+    <nav aria-label="Help"><h2>Help</h2><a href="/faq">Before you apply</a><a href="/interview">Book a recruiter</a><a href="/contact">Ask a recruiter</a><a href="/rss.xml">Journal RSS feed</a><a href="/privacy">Privacy</a></nav>
+    <nav aria-label="This demo"><h2>This demo</h2><a href="/terms">Built with HyperChi</a><a href="/system">API playground</a></nav>
+    <p>Veyra Racing is a fictional grand prix team. The roles, places and photographs are invented for a HyperChi example.</p>
+  </div>
+</footer>
+</body>
+</html>{{end}}
+
+{{define "photo"}}<img src="{{asset (printf "/static/images/%s.webp" .Image)}}" srcset="{{asset (printf "/static/images/%s-900.webp" .Image)}} 900w, {{asset (printf "/static/images/%s.webp" .Image)}} 1792w" sizes="{{.Sizes}}" alt="{{.Alt}}" width="1792" height="1024"{{if get . "Eager"}} fetchpriority="high"{{else}} loading="lazy"{{end}}>{{end}}
+
+{{define "save-button"}}<button class="save-button" type="button" hc-cloak aria-label="Save {{.Title}}" hc-bind:aria-pressed="saved.includes('{{.Slug}}')" hc-on:click="toggleSaved('{{.Slug}}')"><span hc-text="saved.includes('{{.Slug}}') ? 'Saved' : 'Save'">Save</span></button>{{end}}
+
+{{/* A role standing in its painted grid box. */}}
+{{define "slot"}}<h3><a href="/jobs/{{.Slug}}">{{.Title}}</a></h3><p class="slot-facts"><span class="slot-department">{{.DepartmentName}}</span><span>{{.Location}}</span>{{if ne .Type "Full-time"}}<span>{{.Type}}</span>{{end}}</p><p class="slot-text">{{.Description}}</p>{{template "save-button" .}}{{end}}
+
+{{define "alert"}}<section class="alert-lane"><h2 class="paint">Not your job on the list?</h2><p>Pick a department and leave an email address. This is a demo, so the alert is stored and never sent.</p><a class="button" href="/alerts">Set a job alert</a></section>{{end}}
+
+{{define "journal-results"}}<div class="programme">{{range .Posts}}<article class="programme-page"><a href="/journal/{{.Slug}}">{{template "photo" (dict "Image" .Metadata.image "Alt" .Metadata.alt "Sizes" "100vw")}}<h2>{{.Title}}</h2></a><p>{{.Description}}</p><p class="programme-meta">{{.Metadata.category}}, {{.Metadata.date.Format "2 January 2006"}}</p></article>{{else}}<p class="empty-note">No stories in this category yet.</p>{{end}}</div>{{end}}

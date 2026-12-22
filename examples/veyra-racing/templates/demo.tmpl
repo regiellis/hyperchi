@@ -1,0 +1,44 @@
+{{define "demo"}}{{template "head" .}}
+<main id="main" class="demo-page">
+<header class="road-heading demo-heading"><h1 class="paint">Built with HyperChi</h1><div><p>The team is invented. The application works. Every page, search, form and JSON endpoint here is one Go program using the HyperChi framework.</p><p class="sheet-actions"><a class="button" href="https://hyperchi.regiellis.com/docs">Read the HyperChi docs</a><a href="https://github.com/regiellis/hyperchi">Source on GitHub</a></p></div></header>
+
+<section class="lap" aria-label="How one request is answered">
+  <ol>
+    <li><h2>The browser asks</h2><p>A link, a filter, a search or an application.</p><code>GET /jobs?department=engineering</code></li>
+    <li><h2>Go does the work</h2><p>Read the input, apply the rules, prepare the result.</p><code>func(c *hyperchi.Context) error</code></li>
+    <li><h2>Only what is needed goes back</h2><p>A full page, an HTML fragment or a JSON response.</p><code>c.Page, c.Fragment, c.JSON</code></li>
+  </ol>
+</section>
+
+<section class="sheet wide">
+  <header class="sheet-heading"><h2 class="sheet-title">Eight features, each with a working example</h2>
+  <dl class="facts"><div><dt>Detailed sample roles</dt><dd>{{.JobCount}}</dd></div><div><dt>Markdown stories</dt><dd>{{.StoryCount}}</dd></div><div><dt>Go applications</dt><dd>1</dd></div><div><dt>Frontend build steps</dt><dd>0</dd></div></dl></header>
+  <ol class="features">
+    <li><h3>Routing and rendering</h3><p>Context handlers read route parameters and query strings. Shared templates render role details, department pages and navigation from the same Go data.</p><code>app.Get, c.Param, c.Query, c.Page</code><a href="/jobs/senior-aerodynamics-engineer">Open a role</a></li>
+    <li><h3>HTML over the wire</h3><p>Job filters, pagination, live search and interview availability return rendered HTML fragments. htmx handles swaps, debouncing, request cancellation and URL updates.</p><code>c.IsHTMX, c.Fragment, hx-get, hx-push-url</code><a href="/jobs">Filter the entry list</a></li>
+    <li><h3>Reactive directives</h3><p>HyperChi directives drive the search dialog, saved-role controls, character counts and conditional content. Saved roles persist between visits in browser storage.</p><code>hc-data, hc-model, hc-on, hc-show, hc-persist</code><a href="/saved">See your saved roles</a></li>
+    <li><h3>Forms and validation</h3><p>Typed binding and validation tags check application details on the server. Field errors keep the entered values in place, and a successful submission returns a receipt.</p><code>Bind[T], FieldErrors, c.Status, c.HX</code><a href="/apply/senior-aerodynamics-engineer">Try an application</a></li>
+    <li><h3>Content collections</h3><p>Journal stories load from embedded Markdown with validated metadata, dates, categories and authors. The content query orders the collection before it reaches a template.</p><code>Content.LoadFS, content.NewSchema, Query().OrderBy</code><a href="/journal">Browse the journal</a></li>
+    <li><h3>JSON and HTML responses</h3><p>Forms and JSON endpoints share the same Go validation and mock services. HyperChi negotiates the response, and application code handles duplicate records and slot reservations.</p><code>c.JSON, c.WantsJSON, c.Redirect</code><a href="/api/availability">Read the availability JSON</a></li>
+    <li><h3>Middleware and security</h3><p>HyperChi’s middleware provides CSRF protection and a content security policy. The example adds Go’s origin protection and a request-body limit before form handling.</p><code>AutoMiddleware, CSRFToken, app.Use</code><a href="/system">Trigger the error states</a></li>
+    <li><h3>Assets and delivery</h3><p>Go embeds the templates, fonts, photographs, CSS and scripts. HyperChi serves those local assets and loads the templates. This example needs no Node, npm or frontend compilation.</p><code>go:embed, StaticFS, LoadTemplatesFS, asset</code><a href="https://hyperchi.regiellis.com/docs/assets">Read the asset guide</a></li>
+  </ol>
+</section>
+
+<section class="live-search">
+  <div><h2 class="paint">Try the search here</h2><p>This is the same live search the rest of the site uses. Type a word: Go searches the content and returns an HTML fragment into the list below the field.</p>
+  <details><summary>Show the request pattern</summary><pre><code>&lt;form hx-get="/search"
+      hx-target="#demo-search-results"
+      hx-trigger="input delay:300ms"
+      hx-sync="this:replace"&gt;
+  &lt;input name="q" type="search"&gt;
+&lt;/form&gt;</code></pre></details><p><a href="https://hyperchi.regiellis.com/docs/routing">How HyperChi responses work</a></p></div>
+  <div><form action="/search" method="get" hx-get="/search" hx-target="#demo-search-results" hx-trigger="submit, input delay:300ms" hx-sync="this:replace" hx-indicator="#demo-search-busy"><div class="search-row"><div class="field"><label for="demo-query">Job title, skill or story</label><input id="demo-query" name="q" type="search" maxlength="200"></div><button class="button">Search</button></div><p id="demo-search-busy" class="htmx-indicator" role="status">Searching…</p><p data-network-status class="field-error" role="status"></p></form><div id="demo-search-results" class="search-results" aria-live="polite"><p>Try “simulation” or “apprentice”.</p></div></div>
+</section>
+
+<section class="sheet wide">
+  <h2 class="sheet-title">What does what</h2>
+  <dl class="register"><div><dt>HyperChi</dt><dd>Routing, templates, HTML fragments, directives, content collections, binding, responses, middleware and asset serving.</dd></div><div><dt>Application Go</dt><dd>Job filtering, search matching, duplicate detection, concurrency-safe mock bookings and the RSS XML.</dd></div><div><dt>The browser</dt><dd>htmx updates, locally saved roles, native dialogs, CSS animation and the optional Three.js circuit.</dd></div><div><dt>Without JavaScript</dt><dd>Links, filters, search and forms still work. Saved roles and the moving circuit need scripts.</dd></div></dl>
+  <section class="clause"><h2>About the example</h2><div><p>Veyra Racing is an invented grand prix team, unaffiliated with Formula 1 or any manufacturer. The vacancies, workplace details and imagery are fictional. Application, alert and interview records are stored in server memory until restart. Nothing is emailed and no real recruitment process begins, so use fictional contact details when trying the forms.</p><p><a href="/privacy">What this demo stores</a></p></div></section>
+</section>
+</main>{{template "footer" .}}{{end}}

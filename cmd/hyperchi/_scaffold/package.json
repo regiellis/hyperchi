@@ -1,0 +1,16 @@
+{
+  "name": "__APPNAME__",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3000",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  },
+  "dependencies": {
+    "htmx.org": "4.0.1"
+  }
+}
